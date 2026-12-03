@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans Arabic', Tahoma, 'Segoe UI', sans-serif; background: #eef4fb; color: #223; width: 900px; margin: 0 auto; }
+  .watermark { position: fixed; top: 46%; left: 50%; transform: translate(-50%,-50%) rotate(-24deg); font-size: 90px; font-weight: bold; color: rgba(21,101,192,0.10); letter-spacing: 6px; white-space: nowrap; z-index: 50; pointer-events: none; }
+  .preview-bar { background: #1565c0; color: #fff; text-align: center; padding: 8px; font-size: 13px; letter-spacing: 1px; }
+  header { background: #fff; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #1565c0; }
+  .logo { font-size: 22px; font-weight: bold; color: #1565c0; }
+  .logo small { display: block; font-size: 12px; color: #888; font-weight: normal; }
+  nav { display: flex; align-items: center; }
+  nav span { margin-inline-end: 18px; font-size: 14px; color: #555; }
+  nav .cta { background: #1565c0; color: #fff; padding: 8px 16px; border-radius: 20px; }
+  .lang-toggle { background: #fff; color: #1565c0; border: 2px solid #1565c0; padding: 7px 16px; border-radius: 20px; font-weight: bold; font-size: 13px; cursor: pointer; font-family: inherit; }
+  .hero { background: linear-gradient(135deg, #1565c0, #42a5f5); color: #fff; padding: 54px 36px; text-align: center; }
+  .hero h1 { font-size: 38px; margin-bottom: 12px; }
+  .hero p { font-size: 17px; opacity: .92; margin-bottom: 22px; }
+  .hero .btn { display: inline-block; background: #fff; color: #1565c0; padding: 12px 30px; border-radius: 24px; font-weight: bold; font-size: 15px; }
+  .hero .en { font-size: 13px; opacity: .75; margin-top: 14px; }
+  section { padding: 34px 36px; background: #fff; margin-top: 14px; }
+  h2 { font-size: 22px; color: #1565c0; margin-bottom: 6px; text-align: center; }
+  .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 22px; }
+  .cards { display: flex; gap: 14px; }
+  .card { flex: 1; border: 1px solid #dbe7f5; border-radius: 12px; padding: 20px 14px; text-align: center; background: #fbfdff; }
+  .card .ic { font-size: 34px; margin-bottom: 10px; }
+  .card h3 { font-size: 16px; margin-bottom: 6px; color: #223; }
+  .card p { font-size: 13px; color: #777; line-height: 1.7; }
+  .about { display: flex; gap: 24px; align-items: center; }
+  .avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #bbdefb, #64b5f6); display: flex; align-items: center; justify-content: center; font-size: 56px; flex-shrink: 0; }
+  .about p { font-size: 15px; line-height: 1.9; color: #555; }
+  .ba { display: flex; gap: 14px; }
+  .ba div { flex: 1; height: 130px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: bold; color: #888; background: #eef4fb; border: 2px dashed #b3cbe4; }
+  .testi { background: #fbfdff; border: 1px solid #dbe7f5; border-radius: 12px; padding: 18px; text-align: center; font-size: 14px; color: #666; line-height: 1.8; }
+  /* Location map — CSS-drawn stylized map (offline preview). */
+  .map { position: relative; height: 220px; border-radius: 12px; overflow: hidden; background: #e9f1f8;
+    background-image: linear-gradient(rgba(21,101,192,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(21,101,192,0.07) 1px, transparent 1px);
+    background-size: 44px 44px; border: 1px solid #dbe7f5; }
+  .map .road { position: absolute; background: #fff; border: 1px solid #c9d9ea; }
+  .map .road.h { left: 0; right: 0; height: 26px; }
+  .map .road.v { top: 0; bottom: 0; width: 26px; }
+  .map .road-label { position: absolute; font-size: 11px; color: #7a93ad; background: rgba(255,255,255,0.85); padding: 2px 7px; border-radius: 8px; }
+  .map .hood { position: absolute; top: 16px; inset-inline-start: 16px; font-size: 12px; font-weight: bold; color: #1565c0; background: rgba(255,255,255,0.9); padding: 5px 12px; border-radius: 14px; }
+  .map .pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-100%); font-size: 44px; line-height: 1; text-shadow: 0 3px 8px rgba(0,0,0,0.25); }
+  .map .pin-label { position: absolute; top: calc(50% + 8px); left: 50%; transform: translateX(-50%); font-size: 12px; font-weight: bold; color: #1565c0; background: #fff; padding: 4px 12px; border-radius: 12px; white-space: nowrap; box-shadow: 0 2px 8px rgba(21,101,192,0.18); }
+  .loc-addr { text-align: center; font-size: 15px; color: #444; margin: 16px 0 14px; }
+  .loc-btn { display: block; width: fit-content; margin: 0 auto; background: #1565c0; color: #fff; padding: 11px 26px; border-radius: 22px; font-weight: bold; font-size: 14px; text-decoration: none; }
+  .booking { background: #1565c0; color: #fff; text-align: center; padding: 34px; }
+  .booking h2 { color: #fff; }
+  .booking p { opacity: .9; margin-bottom: 18px; }
+  .booking .btn { display: inline-block; background: #fff; color: #1565c0; padding: 12px 30px; border-radius: 24px; font-weight: bold; }
+  footer { background: #223; color: #aaa; text-align: center; padding: 16px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="watermark">معاينة PREVIEW</div>
+<div class="preview-bar" data-i18n="preview_bar">نموذج تجريبي — Sample &nbsp;|&nbsp; معاينة فقط — عيادة خيالية لأغراض العرض</div>
+<header>
+  <div class="logo"><span data-i18n="logo">عيادة اللؤلؤة لطب الأسنان</span><small data-i18n="logo_sub">Pearl Dental Clinic — Dubai</small></div>
+  <nav><span data-i18n="nav_home">الرئيسية</span><span data-i18n="nav_services">خدماتنا</span><span data-i18n="nav_ba">قبل / بعد</span><span data-i18n="nav_about">عن العيادة</span><span class="cta" data-i18n="nav_cta">احجز الآن</span><button class="lang-toggle" id="lang-toggle" type="button">English</button></nav>
+</header>
+<div class="hero">
+  <h1 data-i18n="hero_h1">ابتسامتك تبدأ من هنا</h1>
+  <p data-i18n="hero_p">رعاية أسنان شاملة • تجميل • تقويم • زراعة — في دبي</p>
+  <span class="btn" data-i18n="hero_btn">احجز موعدك</span>
+  <div class="en" data-i18n="hero_tag">General &amp; Cosmetic Dentistry in Dubai</div>
+</div>
+<section>
+  <h2 data-i18n="svc_h2">خدماتنا</h2>
+  <div class="sub" data-i18n="svc_sub">رعاية شاملة لكل أفراد العائلة</div>
+  <div class="cards">
+    <div class="card"><div class="ic">🦷</div><h3 data-i18n="svc1_t">فحص وتنظيف</h3><p data-i18n="svc1_d">فحص شامل وتنظيف احترافي يحافظ على صحة أسنانك ولثتك</p></div>
+    <div class="card"><div class="ic">✨</div><h3 data-i18n="svc2_t">تجميل وتبييض</h3><p data-i18n="svc2_d">تبييض آمن وفينير لابتسامة مشرقة وطبيعية</p></div>
+    <div class="card"><div class="ic">😁</div><h3 data-i18n="svc3_t">تقويم الأسنان</h3><p data-i18n="svc3_d">تقويم معدني وشفاف للأطفال والكبار بأحدث التقنيات</p></div>
+    <div class="card"><div class="ic">🦷</div><h3 data-i18n="svc4_t">زراعة الأسنان</h3><p data-i18n="svc4_d">زرعات ثابتة وطبيعية تعيد لك الثقة في ابتسامتك</p></div>
+  </div>
+</section>
+<section>
+  <h2 data-i18n="about_h2">عن العيادة</h2>
+  <div class="sub" data-i18n="about_sub">عيادة عائلية في قلب دبي</div>
+  <div class="about">
+    <div class="avatar">🦷</div>
+    <p data-i18n="about_p">عيادة اللؤلؤة لطب الأسنان — عيادة عائلية في دبي، فريقنا يهتم بكل تفصيلة من أول استشارة حتى المتابعة بعد العلاج، بأحدث الأجهزة وأجواء مريحة للكبار والصغار.</p>
+  </div>
+</section>
+<section>
+  <h2 data-i18n="ba_h2">قبل / بعد</h2>
+  <div class="sub" data-i18n="ba_sub">نتائج حقيقية قبل وبعد العلاج</div>
+  <div class="ba"><div data-i18n="ba_before">قبل — Before</div><div data-i18n="ba_after">بعد — After</div></div>
+</section>
+<section>
+  <div class="testi"><span data-i18n="testi_q">“تجربة مريحة من أول مكالمة — شرح واضح وأسعار واضحة قبل أي علاج.”</span><br><span data-i18n="testi_a">— عميل، دبي</span></div>
+</section>
+<section>
+  <h2 data-i18n="loc_h2">موقعنا</h2>
+  <div class="sub" data-i18n="loc_sub">تجدنا بسهولة في قلب دبي</div>
+  <!-- NOTE: This map panel is a CSS-drawn stylized map for the offline preview. On the live site it is swapped for a real interactive Google Maps embed. -->
+  <div class="map">
+    <div class="road h" style="top: 62px;"></div>
+    <div class="road h" style="top: 158px;"></div>
+    <div class="road v" style="left: 180px;"></div>
+    <div class="road v" style="left: 620px;"></div>
+    <div class="road-label" style="top: 68px; left: 300px;" data-i18n="road1">شارع الشيخ زايد</div>
+    <div class="road-label" style="top: 120px; left: 630px;" data-i18n="road2">شارع الوصل</div>
+    <div class="hood" data-i18n="hood">الخليج التجاري</div>
+    <div class="pin">📍</div>
+    <div class="pin-label" data-i18n="pin_label">عيادة اللؤلؤة</div>
+  </div>
+  <p class="loc-addr" data-i18n="loc_addr">📍 شارع الشيخ زايد، الخليج التجاري، دبي</p>
+  <a class="loc-btn" href="https://www.google.com/maps/search/?api=1&amp;query=Sheikh+Zayed+Road%2C+Business+Bay%2C+Dubai" target="_blank" rel="noopener" data-i18n="loc_maps">افتح في خرائط جوجل</a>
+</section>
+<div class="booking">
+  <h2 data-i18n="book_h2">احجز موعدك اليوم</h2>
+  <p data-i18n="book_p">استشارة أولى وفحص شامل — متواجدون طوال أيام الأسبوع</p>
+  <span class="btn" data-i18n="book_btn">احجز عبر واتساب</span>
+</div>
+<footer data-i18n="footer">Pearl Dental Clinic — Dubai &nbsp;|&nbsp; نموذج تجريبي خيالي — معاينة فقط، غير قابل للاستخدام</footer>
+<script>
+var I18N = {
+  ar: {
+    preview_bar: "نموذج تجريبي — Sample  |  معاينة فقط — عيادة خيالية لأغراض العرض",
+    logo: "عيادة اللؤلؤة لطب الأسنان",
+    logo_sub: "Pearl Dental Clinic — Dubai",
+    nav_home: "الرئيسية",
+    nav_services: "خدماتنا",
+    nav_ba: "قبل / بعد",
+    nav_about: "عن العيادة",
+    nav_cta: "احجز الآن",
+    hero_h1: "ابتسامتك تبدأ من هنا",
+    hero_p: "رعاية أسنان شاملة • تجميل • تقويم • زراعة — في دبي",
+    hero_btn: "احجز موعدك",
+    hero_tag: "General & Cosmetic Dentistry in Dubai",
+    svc_h2: "خدماتنا",
+    svc_sub: "رعاية شاملة لكل أفراد العائلة",
+    svc1_t: "فحص وتنظيف",
+    svc1_d: "فحص شامل وتنظيف احترافي يحافظ على صحة أسنانك ولثتك",
+    svc2_t: "تجميل وتبييض",
+    svc2_d: "تبييض آمن وفينير لابتسامة مشرقة وطبيعية",
+    svc3_t: "تقويم الأسنان",
+    svc3_d: "تقويم معدني وشفاف للأطفال والكبار بأحدث التقنيات",
+    svc4_t: "زراعة الأسنان",
+    svc4_d: "زرعات ثابتة وطبيعية تعيد لك الثقة في ابتسامتك",
+    about_h2: "عن العيادة",
+    about_sub: "عيادة عائلية في قلب دبي",
+    about_p: "عيادة اللؤلؤة لطب الأسنان — عيادة عائلية في دبي، فريقنا يهتم بكل تفصيلة من أول استشارة حتى المتابعة بعد العلاج، بأحدث الأجهزة وأجواء مريحة للكبار والصغار.",
+    ba_h2: "قبل / بعد",
+    ba_sub: "نتائج حقيقية قبل وبعد العلاج",
+    ba_before: "قبل — Before",
+    ba_after: "بعد — After",
+    testi_q: "“تجربة مريحة من أول مكالمة — شرح واضح وأسعار واضحة قبل أي علاج.”",
+    testi_a: "— عميل، دبي",
+    loc_h2: "موقعنا",
+    loc_sub: "تجدنا بسهولة في قلب دبي",
+    road1: "شارع الشيخ زايد",
+    road2: "شارع الوصل",
+    hood: "الخليج التجاري",
+    pin_label: "عيادة اللؤلؤة",
+    loc_addr: "📍 شارع الشيخ زايد، الخليج التجاري، دبي",
+    loc_maps: "افتح في خرائط جوجل",
+    book_h2: "احجز موعدك اليوم",
+    book_p: "استشارة أولى وفحص شامل — متواجدون طوال أيام الأسبوع",
+    book_btn: "احجز عبر واتساب",
+    footer: "Pearl Dental Clinic — Dubai  |  نموذج تجريبي خيالي — معاينة فقط، غير قابل للاستخدام"
+  },
+  en: {
+    preview_bar: "Sample — نموذج تجريبي  |  Preview only — fictional clinic for demonstration",
+    logo: "Pearl Dental Clinic",
+    logo_sub: "عيادة اللؤلؤة — Dubai",
+    nav_home: "Home",
+    nav_services: "Services",
+    nav_ba: "Before / After",
+    nav_about: "About",
+    nav_cta: "Book Now",
+    hero_h1: "Your smile starts here",
+    hero_p: "Complete dental care • Cosmetic • Orthodontics • Implants — in Dubai",
+    hero_btn: "Book your appointment",
+    hero_tag: "طب أسنان عام وتجميلي في دبي",
+    svc_h2: "Our Services",
+    svc_sub: "Complete care for the whole family",
+    svc1_t: "Check-up & Cleaning",
+    svc1_d: "A full check-up and professional cleaning to keep your teeth and gums healthy.",
+    svc2_t: "Cosmetic & Whitening",
+    svc2_d: "Safe whitening and veneers for a bright, natural smile.",
+    svc3_t: "Orthodontics",
+    svc3_d: "Metal and clear braces for children and adults, using the latest techniques.",
+    svc4_t: "Dental Implants",
+    svc4_d: "Fixed, natural-looking implants that bring back your confidence.",
+    about_h2: "About the Clinic",
+    about_sub: "A family clinic in the heart of Dubai",
+    about_p: "Pearl Dental Clinic is a family dental clinic in Dubai. Our team cares about every detail — from your first consultation to follow-up after treatment — with the latest equipment and a comfortable atmosphere for adults and children.",
+    ba_h2: "Before / After",
+    ba_sub: "Real results — before and after treatment",
+    ba_before: "Before — قبل",
+    ba_after: "After — بعد",
+    testi_q: "“A comfortable experience from the first call — clear explanations and clear prices before any treatment.”",
+    testi_a: "— Client, Dubai",
+    loc_h2: "Our Location",
+    loc_sub: "Easy to find in the heart of Dubai",
+    road1: "Sheikh Zayed Rd",
+    road2: "Al Wasl Rd",
+    hood: "Business Bay",
+    pin_label: "Pearl Dental Clinic",
+    loc_addr: "📍 Sheikh Zayed Road, Business Bay, Dubai",
+    loc_maps: "Open in Google Maps",
+    book_h2: "Book your appointment today",
+    book_p: "First consultation and full check-up — open all week",
+    book_btn: "Book via WhatsApp",
+    footer: "Pearl Dental Clinic — Dubai  |  Fictional sample — preview only, not for use"
+  }
+};
+function getLang() {
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'ar' || q === 'en') return q;
+  try {
+    var saved = localStorage.getItem('pearl_lang');
+    if (saved === 'ar' || saved === 'en') return saved;
+  } catch (e) {}
+  var langs = (navigator.languages || []).filter(Boolean);
+  if (!langs.length && navigator.language) langs.push(navigator.language);
+  if (!langs.length) return 'ar';
+  for (var i = 0; i < langs.length; i++) {
+    if ((langs[i] || '').toLowerCase().indexOf('ar') === 0) return 'ar';
+  }
+  return 'en';
+}
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  var els = document.querySelectorAll('[data-i18n]');
+  for (var i = 0; i < els.length; i++) {
+    var k = els[i].getAttribute('data-i18n');
+    if (I18N[lang][k] != null) els[i].textContent = I18N[lang][k];
+  }
+  document.getElementById('lang-toggle').textContent = lang === 'ar' ? 'English' : 'عربي';
+  try { localStorage.setItem('pearl_lang', lang); } catch (e) {}
+}
+document.getElementById('lang-toggle').addEventListener('click', function () {
+  applyLang(document.documentElement.lang === 'ar' ? 'en' : 'ar');
+});
+applyLang(getLang());
+</script>
+</body>
+</html>
