@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans Arabic', Tahoma, 'Segoe UI', sans-serif; background: #f0f1f5; color: #223; width: 900px; margin: 0 auto; }
+  .watermark { position: fixed; top: 46%; left: 50%; transform: translate(-50%,-50%) rotate(-24deg); font-size: 90px; font-weight: bold; color: rgba(27,42,74,0.09); letter-spacing: 6px; white-space: nowrap; z-index: 50; pointer-events: none; }
+  .preview-bar { background: #1b2a4a; color: #fff; text-align: center; padding: 8px; font-size: 13px; letter-spacing: 1px; }
+  header { background: #fff; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #c9a227; }
+  .logo { font-size: 22px; font-weight: bold; color: #1b2a4a; }
+  .logo small { display: block; font-size: 12px; color: #888; font-weight: normal; }
+  nav span { margin-right: 18px; font-size: 14px; color: #555; }
+  nav .cta { background: #c9a227; color: #fff; padding: 8px 16px; border-radius: 20px; }
+  .hero { background: linear-gradient(135deg, #1b2a4a, #3a4f7a); color: #fff; padding: 54px 36px; text-align: center; }
+  .hero h1 { font-size: 38px; margin-bottom: 12px; }
+  .hero h1 span { color: #e6c65c; }
+  .hero p { font-size: 17px; opacity: .92; margin-bottom: 22px; }
+  .hero .btn { display: inline-block; background: #c9a227; color: #fff; padding: 12px 30px; border-radius: 24px; font-weight: bold; font-size: 15px; }
+  .hero .en { font-size: 13px; opacity: .75; margin-top: 14px; }
+  section { padding: 34px 36px; background: #fff; margin-top: 14px; }
+  h2 { font-size: 22px; color: #1b2a4a; margin-bottom: 6px; text-align: center; }
+  .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 22px; }
+  .cards { display: flex; gap: 14px; }
+  .card { flex: 1; border: 1px solid #e2e4ea; border-radius: 12px; padding: 0 0 18px 0; text-align: center; background: #fcfcfe; overflow: hidden; }
+  .card .pic { height: 110px; display: flex; align-items: center; justify-content: center; font-size: 52px; background: linear-gradient(135deg, #dfe4ee, #b9c4d8); }
+  .card h3 { font-size: 16px; margin: 14px 10px 6px; color: #1b2a4a; }
+  .card .price { font-size: 17px; font-weight: bold; color: #c9a227; margin-bottom: 6px; }
+  .card p { font-size: 13px; color: #777; line-height: 1.7; padding: 0 12px; }
+  .card .tag { display: inline-block; margin-top: 10px; font-size: 12px; background: #1b2a4a; color: #fff; padding: 4px 12px; border-radius: 12px; }
+  .serv { display: flex; gap: 14px; }
+  .serv div { flex: 1; text-align: center; font-size: 14px; color: #555; line-height: 1.8; }
+  .serv .ic { font-size: 30px; display: block; margin-bottom: 8px; }
+  .about { display: flex; gap: 24px; align-items: center; }
+  .avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #e6c65c, #c9a227); display: flex; align-items: center; justify-content: center; font-size: 56px; flex-shrink: 0; }
+  .about p { font-size: 15px; line-height: 1.9; color: #555; }
+  .testi { background: #fcfcfe; border: 1px solid #e2e4ea; border-radius: 12px; padding: 18px; text-align: center; font-size: 14px; color: #666; line-height: 1.8; }
+  .map-panel { position: relative; height: 260px; border-radius: 12px; overflow: hidden; border: 1px solid #d5dbe6; background: #e9edf3; margin-bottom: 16px; }
+  .map-grid { position: absolute; inset: 0; background-image: linear-gradient(#fff 2px, transparent 2px), linear-gradient(90deg, #fff 2px, transparent 2px); background-size: 84px 62px; opacity: .75; }
+  .map-road-h { position: absolute; top: 50%; margin-top: -10px; right: 0; left: 0; height: 20px; background: #fff; border-top: 2px dashed #c9cfdb; border-bottom: 2px dashed #c9cfdb; }
+  .map-road-v { position: absolute; top: 0; bottom: 0; left: 50%; margin-left: -10px; width: 20px; background: #fff; border-right: 2px dashed #c9cfdb; border-left: 2px dashed #c9cfdb; }
+  .map-park { position: absolute; top: 18px; left: 24px; width: 130px; height: 74px; background: #cfe3c0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5d8a4a; }
+  .map-water { position: absolute; bottom: 16px; right: 24px; width: 150px; height: 60px; background: #cfe0f2; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #4a7ab5; }
+  .map-label { position: absolute; font-size: 11px; color: #8a8578; background: rgba(255,255,255,.9); padding: 2px 8px; border-radius: 8px; }
+  .map-area { position: absolute; top: 14px; right: 16px; font-size: 12px; color: #777; background: rgba(255,255,255,.9); padding: 4px 10px; border-radius: 10px; }
+  .map-pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+  .map-pin .pin-ring { width: 76px; height: 76px; border: 3px solid #1b2a4a; border-radius: 50%; background: rgba(255,255,255,.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 4px; }
+  .map-pin .pin-ic { font-size: 34px; }
+  .map-pin .pin-tag { display: inline-block; background: #c9a227; color: #fff; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 12px; white-space: nowrap; }
+  .map-addr { text-align: center; font-size: 15px; color: #555; line-height: 1.8; }
+  .map-btn { display: inline-block; background: #c9a227; color: #fff; padding: 11px 28px; border-radius: 24px; font-weight: bold; font-size: 14px; text-decoration: none; }
+  .booking { background: #1b2a4a; color: #fff; text-align: center; padding: 34px; }
+  .booking h2 { color: #fff; }
+  .booking p { opacity: .9; margin-bottom: 18px; }
+  .booking .btn { display: inline-block; background: #c9a227; color: #fff; padding: 12px 30px; border-radius: 24px; font-weight: bold; }
+  footer { background: #223; color: #aaa; text-align: center; padding: 16px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="watermark">معاينة PREVIEW</div>
+<div class="preview-bar">نموذج تجريبي — Sample &nbsp;|&nbsp; معاينة فقط — شركة خيالية لأغراض العرض</div>
+<header>
+  <div class="logo">شركة الأفق للعقارات<small>Al-Ofoq Real Estate — Dubai</small></div>
+  <nav><span>الرئيسية</span><span>عقارات مميزة</span><span>خدماتنا</span><span>عن الشركة</span><span class="cta">تواصل معنا</span></nav>
+</header>
+<div class="hero">
+  <h1>بيتك القادم يبدأ <span>من هنا</span></h1>
+  <p>بيع • شراء • إيجار — شقق وفلل في أفضل مناطق دبي</p>
+  <span class="btn">تصفح العقارات</span>
+  <div class="en">Buy, Sell &amp; Rent — Premium Properties in Dubai</div>
+</div>
+<section>
+  <h2>عقارات مميزة</h2>
+  <div class="sub">Featured Listings — Sample Prices</div>
+  <div class="cards">
+    <div class="card"><div class="pic">🏢</div><h3>شقة غرفتين وصالة</h3><div class="price">1,850,000 د.إ</div><p>دبي مارينا — إطلالة بحرية، تشطيب فاخر، قريبة من الممشى</p><span class="tag">للبيع</span></div>
+    <div class="card"><div class="pic">🏡</div><h3>فيلا 4 غرف + مسبح</h3><div class="price">6,500,000 د.إ</div><p>دبي هيلز — حديقة خاصة، مجلس خارجي، موقفان</p><span class="tag">للبيع</span></div>
+    <div class="card"><div class="pic">🏙️</div><h3>استوديو مفروش</h3><div class="price">65,000 د.إ / سنة</div><p>الخليج التجاري — مفروش بالكامل، قريب من المترو</p><span class="tag">للإيجار</span></div>
+  </div>
+</section>
+<section>
+  <h2>خدماتنا</h2>
+  <div class="sub">Our Services</div>
+  <div class="serv">
+    <div><span class="ic">🔍</span>بحث مخصص عن عقار يناسب ميزانيتك واحتياجك</div>
+    <div><span class="ic">📋</span>إنهاء إجراءات التسجيل ونقل الملكية بالكامل</div>
+    <div><span class="ic">💰</span>تقييم عادل لعقارك واستشارة استثمارية مجانية</div>
+  </div>
+</section>
+<section>
+  <h2>عن الشركة</h2>
+  <div class="sub">About Al-Ofoq</div>
+  <div class="about">
+    <div class="avatar">🏠</div>
+    <p>شركة الأفق للعقارات — فريق استشاري في دبي، نرافقك من أول جولة معاينة حتى استلام المفاتيح، بشفافية كاملة في الأسعار والإجراءات، وخبرة في كل مناطق دبي.</p>
+  </div>
+</section>
+<section>
+  <h2>📍 موقعنا</h2>
+  <div class="sub">Our Location — Find Us</div>
+  <!-- ملاحظة: في الموقع الحقيقي يُستبدَل هذا التصميم بخريطة جوجل تفاعلية (Google Maps embed) — المعاينة هنا تعمل دون إنترنت -->
+  <div class="map-panel">
+    <div class="map-grid"></div>
+    <div class="map-road-h"></div>
+    <div class="map-road-v"></div>
+    <div class="map-park">🌳 حديقة</div>
+    <div class="map-water">🌊 قناة دبي</div>
+    <div class="map-label" style="top: calc(50% + 14px); right: 90px;">شارع الشيخ زايد</div>
+    <div class="map-label" style="top: 44px; left: calc(50% + 16px);">شارع الخليج التجاري</div>
+    <div class="map-area">الخليج التجاري — دبي</div>
+    <div class="map-pin"><div class="pin-ring"><span class="pin-ic">📍</span></div><span class="pin-tag">مكتب الأفق — نحن هنا</span></div>
+  </div>
+  <p class="map-addr">📍 الخليج التجاري، برج الأفق، مكتب 1204 — دبي<br>السبت – الخميس، 9 صباحًا حتى 7 مساءً</p>
+  <div style="text-align: center; margin-top: 14px;"><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%D8%B4%D8%B1%D9%83%D8%A9%20%D8%A7%D9%84%D8%A3%D9%81%D9%82%20%D9%84%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D8%A7%D8%AA%D8%8C%20%D8%A7%D9%84%D8%AE%D9%84%D9%8A%D8%AC%20%D8%A7%D9%84%D8%AA%D8%AC%D8%A7%D8%B1%D9%8A%D8%8C%20%D8%AF%D8%A8%D9%8A" target="_blank">افتح في خرائط جوجل ↗</a></div>
+</section>
+<section>
+  <div class="testi">“اشتروا لي شقتي الأولى خطوة بخطوة — كل ورقة كانت واضحة قبل ما أوقع عليها.”<br>— عميل، دبي</div>
+</section>
+<div class="booking">
+  <h2>ابحث عن عقارك اليوم</h2>
+  <p>أخبرنا بميزانيتك والمنطقة المفضلة، ونرسل لك أفضل الخيارات خلال 24 ساعة</p>
+  <span class="btn">تواصل عبر واتساب</span>
+</div>
+<footer>Al-Ofoq Real Estate — Dubai &nbsp;|&nbsp; نموذج تجريبي خيالي — معاينة فقط، غير قابل للاستخدام</footer>
+</body>
+</html>
