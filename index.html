@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdelrahman Shahin — Web Design Portfolio</title>
+<meta name="description" content="One-page websites for professionals — bilingual (Arabic/English), with location map, booking and social links. View samples and live sites.">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Noto Sans Arabic", Tahoma, Arial, sans-serif; background: #f7f9fc; color: #1c2733; line-height: 1.6; }
+  a { color: #0b6fa4; text-decoration: none; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+  header { background: #fff; border-bottom: 1px solid #e3e9f0; position: sticky; top: 0; z-index: 10; }
+  .head { display: flex; align-items: center; justify-content: space-between; padding: 14px 20px; max-width: 1080px; margin: 0 auto; }
+  .logo { font-size: 20px; font-weight: 800; color: #0b3d5c; }
+  .logo span { color: #0b6fa4; }
+  nav { display: flex; gap: 22px; align-items: center; }
+  nav a { color: #33475b; font-weight: 600; font-size: 15px; }
+  nav a:hover { color: #0b6fa4; }
+  .lang-btn { border: 2px solid #0b6fa4; background: #fff; color: #0b6fa4; font-weight: 700; border-radius: 20px; padding: 5px 16px; cursor: pointer; font-size: 14px; font-family: inherit; }
+  .lang-btn:hover { background: #0b6fa4; color: #fff; }
+  .hero { background: linear-gradient(135deg, #0b3d5c 0%, #0b6fa4 60%, #0e9aa8 100%); color: #fff; padding: 64px 20px 72px; text-align: center; }
+  .hero h1 { font-size: 38px; line-height: 1.25; margin-bottom: 14px; }
+  .hero p { font-size: 18px; opacity: .92; max-width: 640px; margin: 0 auto 26px; }
+  .cta-row { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  .btn { display: inline-block; background: #fff; color: #0b3d5c; font-weight: 700; padding: 12px 26px; border-radius: 30px; font-size: 16px; }
+  .btn.ghost { background: transparent; color: #fff; border: 2px solid #fff; }
+  .btn:hover { opacity: .9; }
+  section { padding: 56px 0 8px; }
+  h2 { font-size: 28px; color: #0b3d5c; text-align: center; margin-bottom: 8px; }
+  .sub { text-align: center; color: #5b6b7c; margin-bottom: 30px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 22px; }
+  .card { background: #fff; border: 1px solid #e3e9f0; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; transition: transform .15s, box-shadow .15s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(11,61,92,.14); }
+  .card img { width: 100%; height: 190px; object-fit: cover; object-position: top; display: block; }
+  .tile { width: 100%; height: 190px; background: linear-gradient(135deg, #12263a, #1d4e6b); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .tile .big { font-size: 44px; font-weight: 800; letter-spacing: 1px; }
+  .tile .small { font-size: 14px; opacity: .85; }
+  .card-body { padding: 18px 18px 20px; flex: 1; display: flex; flex-direction: column; }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 20px; padding: 3px 10px; margin-bottom: 10px; }
+  .badge.sample { background: #fff3cd; color: #7a5b00; }
+  .badge.live { background: #d9f2e4; color: #146c43; }
+  .card h3 { font-size: 19px; color: #0b3d5c; margin-bottom: 6px; }
+  .card p { color: #5b6b7c; font-size: 15px; flex: 1; }
+  .card .link { margin-top: 14px; font-weight: 700; }
+  .note { text-align: center; color: #7a8896; font-size: 14px; margin-top: 18px; }
+  .services { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 18px; }
+  .svc { background: #fff; border: 1px solid #e3e9f0; border-radius: 14px; padding: 22px; }
+  .svc .ico { font-size: 30px; margin-bottom: 10px; }
+  .svc h3 { font-size: 18px; color: #0b3d5c; margin-bottom: 6px; }
+  .svc p { color: #5b6b7c; font-size: 15px; }
+  .contact { background: #0b3d5c; color: #fff; text-align: center; padding: 56px 20px 64px; margin-top: 56px; }
+  .contact h2 { color: #fff; }
+  .contact p { opacity: .9; max-width: 520px; margin: 0 auto 26px; }
+  footer { background: #0a2c42; color: #9fb4c4; text-align: center; padding: 22px 16px; font-size: 14px; }
+  footer a { color: #cfe3ef; }
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 28px; }
+    nav a { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="head">
+    <div class="logo">Abdelrahman <span>Shahin</span></div>
+    <nav>
+      <a href="#works" data-i18n="nav_works">Works</a>
+      <a href="#services" data-i18n="nav_services">Services</a>
+      <a href="#contact" data-i18n="nav_contact">Contact</a>
+      <button class="lang-btn" id="langToggle">عربي</button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1 data-i18n="hero_title">Clean, fast one-page websites for professionals.</h1>
+    <p data-i18n="hero_sub">I build simple websites that show your work, bring in clients, and work in Arabic and English — on any phone.</p>
+    <div class="cta-row">
+      <a class="btn" href="#works" data-i18n="hero_cta1">See my work</a>
+      <a class="btn ghost" href="https://www.instagram.com/abdoyonesshahen/" target="_blank" rel="noopener" data-i18n="hero_cta2">Message me on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2 data-i18n="works_title">My Work</h2>
+    <p class="sub" data-i18n="works_sub">Samples I designed, plus live sites I built and run.</p>
+    <div class="grid">
+      <div class="card">
+        <img src="assets/dental-clinic.jpg" alt="Pearl Dental Clinic sample">
+        <div class="card-body">
+          <span class="badge sample" data-i18n="badge_sample">Sample — fictional demo</span>
+          <h3>Pearl Dental Clinic</h3>
+          <p data-i18n="card_dental">Dental clinic in Dubai. Bilingual (Arabic/English), services, before/after, location map and booking.</p>
+          <a class="link" href="samples/dental-clinic.html" data-i18n="view">View sample →</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/restaurant.jpg" alt="Jasmine Restaurant sample">
+        <div class="card-body">
+          <span class="badge sample" data-i18n="badge_sample">Sample — fictional demo</span>
+          <h3>Jasmine Restaurant &amp; Café</h3>
+          <p data-i18n="card_restaurant">Restaurant in Abu Dhabi. Menu, reservation, location map and opening hours.</p>
+          <a class="link" href="samples/restaurant.html" data-i18n="view">View sample →</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/real-estate.jpg" alt="Al-Ofoq Real Estate sample">
+        <div class="card-body">
+          <span class="badge sample" data-i18n="badge_sample">Sample — fictional demo</span>
+          <h3>Al-Ofoq Real Estate</h3>
+          <p data-i18n="card_realestate">Real-estate agency in Dubai. Listings, services, office location map and contact.</p>
+          <a class="link" href="samples/real-estate.html" data-i18n="view">View sample →</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/fitness-coach.jpg" alt="FitLife Academy sample">
+        <div class="card-body">
+          <span class="badge sample" data-i18n="badge_sample">Sample — fictional demo</span>
+          <h3>FitLife Academy</h3>
+          <p data-i18n="card_fitness">Fitness &amp; nutrition academy in Abu Dhabi. Programs, how it works, location map and booking.</p>
+          <a class="link" href="samples/fitness-coach.html" data-i18n="view">View sample →</a>
+        </div>
+      </div>
+      <div class="card">
+        <img src="assets/zyrax.jpg" alt="ZYRAX card game">
+        <div class="card-body">
+          <span class="badge live" data-i18n="badge_live">Live site</span>
+          <h3>ZYRAX — Dark Fantasy Card Game</h3>
+          <p data-i18n="card_zyrax">A dark-fantasy trading card game I built — bilingual demo, pack opening, collection and events.</p>
+          <a class="link" href="http://zyrax.is-an.ai" target="_blank" rel="noopener" data-i18n="visit">Visit live site →</a>
+        </div>
+      </div>
+      <div class="card">
+        <div class="tile"><div class="big">DC</div><div class="small" data-i18n="tile_consult">Document Control &amp; EDMS</div></div>
+        <div class="card-body">
+          <span class="badge live" data-i18n="badge_live">Live site</span>
+          <h3 data-i18n="card_consult_title">Document Control Consultancy</h3>
+          <p data-i18n="card_consult">My consultancy site for document control and EDMS — services, experience and contact.</p>
+          <a class="link" href="http://abdelrahman-shahin.is-an.ai" target="_blank" rel="noopener" data-i18n="visit">Visit live site →</a>
+        </div>
+      </div>
+    </div>
+    <p class="note" data-i18n="samples_note">Samples are fictional demo designs made to show what your site could look like — not real businesses.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2 data-i18n="services_title">What you get</h2>
+    <p class="sub" data-i18n="services_sub">Everything a professional website needs — nothing you don't.</p>
+    <div class="services">
+      <div class="svc">
+        <div class="ico">📄</div>
+        <h3 data-i18n="svc1_title">5-page website</h3>
+        <p data-i18n="svc1_text">Home, services, about, gallery and contact — everything on a fast, clean site made for your business.</p>
+      </div>
+      <div class="svc">
+        <div class="ico">🌐</div>
+        <h3 data-i18n="svc2_title">Bilingual — Arabic &amp; English</h3>
+        <p data-i18n="svc2_text">Your site opens in your visitor's language automatically, with a button to switch language anytime.</p>
+      </div>
+      <div class="svc">
+        <div class="ico">📍</div>
+        <h3 data-i18n="svc3_title">Location map</h3>
+        <p data-i18n="svc3_text">For clinics, restaurants and offices: a map with your address and a link to open it in Google Maps.</p>
+      </div>
+      <div class="svc">
+        <div class="ico">💬</div>
+        <h3 data-i18n="svc4_title">Booking &amp; social links</h3>
+        <p data-i18n="svc4_text">Booking buttons and links to your WhatsApp, Instagram and other accounts — so clients reach you in one tap.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2 data-i18n="contact_title">Want a website like these?</h2>
+    <p data-i18n="contact_text">Message me on Instagram — tell me about your business and I'll show you a sample design made for you.</p>
+    <a class="btn" href="https://www.instagram.com/abdoyonesshahen/" target="_blank" rel="noopener" data-i18n="contact_btn">Message @abdoyonesshahen on Instagram</a>
+  </div>
+</section>
+
+<footer>
+  <span data-i18n="footer">© 2026 Abdelrahman Shahin — Web Design. Samples are fictional demo designs.</span>
+  · <a href="https://www.instagram.com/abdoyonesshahen/" target="_blank" rel="noopener">Instagram</a>
+</footer>
+
+<script>
+var I18N = {
+  en: {
+    nav_works: "Works", nav_services: "Services", nav_contact: "Contact",
+    hero_title: "Clean, fast one-page websites for professionals.",
+    hero_sub: "I build simple websites that show your work, bring in clients, and work in Arabic and English — on any phone.",
+    hero_cta1: "See my work", hero_cta2: "Message me on Instagram",
+    works_title: "My Work",
+    works_sub: "Samples I designed, plus live sites I built and run.",
+    badge_sample: "Sample — fictional demo", badge_live: "Live site",
+    card_dental: "Dental clinic in Dubai. Bilingual (Arabic/English), services, before/after, location map and booking.",
+    card_restaurant: "Restaurant in Abu Dhabi. Menu, reservation, location map and opening hours.",
+    card_realestate: "Real-estate agency in Dubai. Listings, services, office location map and contact.",
+    card_fitness: "Fitness & nutrition academy in Abu Dhabi. Programs, how it works, location map and booking.",
+    card_zyrax: "A dark-fantasy trading card game I built — bilingual demo, pack opening, collection and events.",
+    card_consult_title: "Document Control Consultancy",
+    card_consult: "My consultancy site for document control and EDMS — services, experience and contact.",
+    tile_consult: "Document Control & EDMS",
+    view: "View sample →", visit: "Visit live site →",
+    samples_note: "Samples are fictional demo designs made to show what your site could look like — not real businesses.",
+    services_title: "What you get",
+    services_sub: "Everything a professional website needs — nothing you don't.",
+    svc1_title: "5-page website",
+    svc1_text: "Home, services, about, gallery and contact — everything on a fast, clean site made for your business.",
+    svc2_title: "Bilingual — Arabic & English",
+    svc2_text: "Your site opens in your visitor's language automatically, with a button to switch language anytime.",
+    svc3_title: "Location map",
+    svc3_text: "For clinics, restaurants and offices: a map with your address and a link to open it in Google Maps.",
+    svc4_title: "Booking & social links",
+    svc4_text: "Booking buttons and links to your WhatsApp, Instagram and other accounts — so clients reach you in one tap.",
+    contact_title: "Want a website like these?",
+    contact_text: "Message me on Instagram — tell me about your business and I'll show you a sample design made for you.",
+    contact_btn: "Message @abdoyonesshahen on Instagram",
+    footer: "© 2026 Abdelrahman Shahin — Web Design. Samples are fictional demo designs."
+  },
+  ar: {
+    nav_works: "أعمالي", nav_services: "الخدمات", nav_contact: "تواصل",
+    hero_title: "مواقع بسيطة وسريعة من صفحة واحدة للمحترفين.",
+    hero_sub: "أبني مواقع بسيطة تعرض شغلك، وتجيب لك عملاء، وتشتغل بالعربي والإنجليزي — على أي موبايل.",
+    hero_cta1: "شوف شغلي", hero_cta2: "راسلني على إنستغرام",
+    works_title: "أعمالي",
+    works_sub: "عينات صممتها، ومواقع حقيقية بنيتها وأديرها.",
+    badge_sample: "نموذج تجريبي", badge_live: "موقع حي",
+    card_dental: "عيادة أسنان في دبي. ثنائية اللغة (عربي/إنجليزي)، خدمات، قبل/بعد، خريطة الموقع والحجز.",
+    card_restaurant: "مطعم في أبوظبي. قائمة طعام، حجز، خريطة الموقع وساعات العمل.",
+    card_realestate: "شركة عقارات في دبي. عروض، خدمات، خريطة المكتب والتواصل.",
+    card_fitness: "أكاديمية لياقة وتغذية في أبوظبي. برامج، طريقة العمل، خريطة الموقع والحجز.",
+    card_zyrax: "لعبة كروت خيال مظلم بنيتها — تجربة ثنائية اللغة، فتح باكات، مجموعة وفعاليات.",
+    card_consult_title: "استشارات ضبط الوثائق",
+    card_consult: "موقعي الاستشاري لضبط الوثائق وأنظمة EDMS — الخدمات، الخبرة والتواصل.",
+    tile_consult: "ضبط الوثائق و EDMS",
+    view: "شوف العينة ←", visit: "زور الموقع الحي ←",
+    samples_note: "العينات تصاميم تجريبية وهمية لتوضيح شكل موقعك — مش شركات حقيقية.",
+    services_title: "إيه اللي هتاخده",
+    services_sub: "كل اللي موقعك المهني محتاجه — ولا حاجة زيادة.",
+    svc1_title: "موقع من 5 صفحات",
+    svc1_text: "الرئيسية، الخدمات، عنا، معرض والتواصل — كل حاجة في موقع سريع ونظيف معمول لشغلك.",
+    svc2_title: "ثنائي اللغة — عربي وإنجليزي",
+    svc2_text: "موقعك بيفتح بلغة زائرك تلقائي، وفيه زرار لتغيير اللغة في أي وقت.",
+    svc3_title: "خريطة الموقع",
+    svc3_text: "للعيادات والمطاعم والمكاتب: خريطة فيها عنوانك ولينك يفتحها في خرائط جوجل.",
+    svc4_title: "حجز وروابط تواصل",
+    svc4_text: "أزرار حجز وروابط لواتساب وإنستغرام وحساباتك — عشان العميل يوصلك بضغطة واحدة.",
+    contact_title: "عايز موقع زي دول؟",
+    contact_text: "راسلني على إنستغرام — قولي عن شغلك وهوريك تصميم عينة معمول ليك.",
+    contact_btn: "راسل @abdoyonesshahen على إنستغرام",
+    footer: "© 2026 عبدالرحمن شاهين — تصميم مواقع. العينات تصاميم تجريبية وهمية."
+  }
+};
+function detectLang() {
+  var q = new URLSearchParams(location.search).get("lang");
+  if (q === "ar" || q === "en") return q;
+  try { var s = localStorage.getItem("pf_lang"); if (s === "ar" || s === "en") return s; } catch (e) {}
+  var langs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]);
+  for (var i = 0; i < langs.length; i++) {
+    var l = (langs[i] || "").toLowerCase();
+    if (l.indexOf("ar") === 0) return "ar";
+    if (l.indexOf("en") === 0) return "en";
+  }
+  return "en";
+}
+function applyLang(lang) {
+  document.documentElement.lang = lang;
+  document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+  var dict = I18N[lang];
+  document.querySelectorAll("[data-i18n]").forEach(function (el) {
+    var k = el.getAttribute("data-i18n");
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.getElementById("langToggle").textContent = (lang === "ar") ? "English" : "عربي";
+  try { localStorage.setItem("pf_lang", lang); } catch (e) {}
+}
+var currentLang = detectLang();
+applyLang(currentLang);
+document.getElementById("langToggle").addEventListener("click", function () {
+  currentLang = (currentLang === "ar") ? "en" : "ar";
+  applyLang(currentLang);
+});
+</script>
+</body>
+</html>
