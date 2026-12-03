@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Noto Sans Arabic', Tahoma, 'Segoe UI', sans-serif; background: #f2f5ef; color: #223; width: 900px; margin: 0 auto; }
+  .watermark { position: fixed; top: 46%; left: 50%; transform: translate(-50%,-50%) rotate(-24deg); font-size: 90px; font-weight: bold; color: rgba(124,179,66,0.12); letter-spacing: 6px; white-space: nowrap; z-index: 50; pointer-events: none; }
+  .preview-bar { background: #212121; color: #c5e1a5; text-align: center; padding: 8px; font-size: 13px; letter-spacing: 1px; }
+  header { background: #fff; padding: 18px 36px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #7cb342; }
+  .logo { font-size: 22px; font-weight: bold; color: #33691e; }
+  .logo small { display: block; font-size: 12px; color: #888; font-weight: normal; }
+  nav span { margin-right: 18px; font-size: 14px; color: #555; }
+  nav .cta { background: #7cb342; color: #fff; padding: 8px 16px; border-radius: 20px; }
+  .hero { background: linear-gradient(135deg, #212121, #33691e); color: #fff; padding: 54px 36px; text-align: center; }
+  .hero h1 { font-size: 38px; margin-bottom: 12px; }
+  .hero h1 span { color: #aed581; }
+  .hero p { font-size: 17px; opacity: .92; margin-bottom: 22px; }
+  .hero .btn { display: inline-block; background: #7cb342; color: #fff; padding: 12px 30px; border-radius: 24px; font-weight: bold; font-size: 15px; }
+  .hero .en { font-size: 13px; opacity: .75; margin-top: 14px; }
+  section { padding: 34px 36px; background: #fff; margin-top: 14px; }
+  h2 { font-size: 22px; color: #33691e; margin-bottom: 6px; text-align: center; }
+  .sub { text-align: center; color: #888; font-size: 13px; margin-bottom: 22px; }
+  .cards { display: flex; gap: 14px; }
+  .card { flex: 1; border: 1px solid #dcedc8; border-radius: 12px; padding: 20px 14px; text-align: center; background: #fdfff9; }
+  .card .ic { font-size: 34px; margin-bottom: 10px; }
+  .card h3 { font-size: 16px; margin-bottom: 6px; color: #223; }
+  .card .dur { font-size: 12px; color: #7cb342; font-weight: bold; margin-bottom: 8px; }
+  .card p { font-size: 13px; color: #777; line-height: 1.7; }
+  .plan { display: flex; gap: 14px; }
+  .plan div { flex: 1; text-align: center; font-size: 14px; color: #555; line-height: 1.8; background: #f7faf3; border: 1px solid #dcedc8; border-radius: 12px; padding: 16px 10px; }
+  .plan .ic { font-size: 30px; display: block; margin-bottom: 8px; }
+  .plan b { color: #33691e; }
+  .about { display: flex; gap: 24px; align-items: center; }
+  .avatar { width: 150px; height: 150px; border-radius: 50%; background: linear-gradient(135deg, #dcedc8, #9ccc65); display: flex; align-items: center; justify-content: center; font-size: 56px; flex-shrink: 0; }
+  .about p { font-size: 15px; line-height: 1.9; color: #555; }
+  .testi { background: #fdfff9; border: 1px solid #dcedc8; border-radius: 12px; padding: 18px; text-align: center; font-size: 14px; color: #666; line-height: 1.8; }
+  .map-panel { position: relative; height: 260px; border-radius: 12px; overflow: hidden; border: 1px solid #d8e4c8; background: #eef3e8; margin-bottom: 16px; }
+  .map-grid { position: absolute; inset: 0; background-image: linear-gradient(#fff 2px, transparent 2px), linear-gradient(90deg, #fff 2px, transparent 2px); background-size: 84px 62px; opacity: .75; }
+  .map-road-h { position: absolute; top: 50%; margin-top: -10px; right: 0; left: 0; height: 20px; background: #fff; border-top: 2px dashed #c5d3b2; border-bottom: 2px dashed #c5d3b2; }
+  .map-road-v { position: absolute; top: 0; bottom: 0; left: 50%; margin-left: -10px; width: 20px; background: #fff; border-right: 2px dashed #c5d3b2; border-left: 2px dashed #c5d3b2; }
+  .map-park { position: absolute; top: 18px; left: 24px; width: 130px; height: 74px; background: #cfe3c0; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #5d8a4a; }
+  .map-block { position: absolute; bottom: 16px; right: 24px; width: 150px; height: 60px; background: #e3e3e3; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #777; }
+  .map-label { position: absolute; font-size: 11px; color: #8a8578; background: rgba(255,255,255,.9); padding: 2px 8px; border-radius: 8px; }
+  .map-area { position: absolute; top: 14px; right: 16px; font-size: 12px; color: #777; background: rgba(255,255,255,.9); padding: 4px 10px; border-radius: 10px; }
+  .map-pin { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); text-align: center; }
+  .map-pin .pin-ring { width: 76px; height: 76px; border: 3px solid #558b2f; border-radius: 50%; background: rgba(255,255,255,.4); display: flex; align-items: center; justify-content: center; margin: 0 auto 4px; }
+  .map-pin .pin-ic { font-size: 34px; }
+  .map-pin .pin-tag { display: inline-block; background: #7cb342; color: #fff; font-size: 12px; font-weight: bold; padding: 4px 12px; border-radius: 12px; white-space: nowrap; }
+  .map-addr { text-align: center; font-size: 15px; color: #555; line-height: 1.8; }
+  .map-btn { display: inline-block; background: #7cb342; color: #fff; padding: 11px 28px; border-radius: 24px; font-weight: bold; font-size: 14px; text-decoration: none; }
+  .booking { background: #212121; color: #fff; text-align: center; padding: 34px; }
+  .booking h2 { color: #aed581; }
+  .booking p { opacity: .9; margin-bottom: 18px; }
+  .booking .btn { display: inline-block; background: #7cb342; color: #fff; padding: 12px 30px; border-radius: 24px; font-weight: bold; }
+  footer { background: #223; color: #aaa; text-align: center; padding: 16px; font-size: 12px; }
+</style>
+</head>
+<body>
+<div class="watermark">معاينة PREVIEW</div>
+<div class="preview-bar">نموذج تجريبي — Sample &nbsp;|&nbsp; معاينة فقط — أكاديمية خيالية لأغراض العرض</div>
+<header>
+  <div class="logo">أكاديمية فيت لايف<small>FitLife Academy — Fitness &amp; Nutrition</small></div>
+  <nav><span>الرئيسية</span><span>البرامج</span><span>خطط التغذية</span><span>عن الأكاديمية</span><span class="cta">ابدأ الآن</span></nav>
+</header>
+<div class="hero">
+  <h1>جسمك يستحق <span>الأفضل</span></h1>
+  <p>برامج تدريب وتغذية مخصصة • متابعة أسبوعية • نتائج قابلة للقياس</p>
+  <span class="btn">احجز استشارتك المجانية</span>
+  <div class="en">Personal Training &amp; Nutrition Coaching — Online &amp; In Person</div>
+</div>
+<section>
+  <h2>برامجنا</h2>
+  <div class="sub">Our Programs</div>
+  <div class="cards">
+    <div class="card"><div class="ic">🔥</div><h3>خسارة الوزن</h3><div class="dur">12 أسبوعًا</div><p>خطة تدريب + نظام غذائي محسوب السعرات، مع متابعة أسبوعية للوزن والقياسات</p></div>
+    <div class="card"><div class="ic">💪</div><h3>بناء العضلات</h3><div class="dur">16 أسبوعًا</div><p>برنامج حديد متدرج + بروتين محسوب، لزيادة الكتلة العضلية بأمان</p></div>
+    <div class="card"><div class="ic">🏠</div><h3>تمارين منزلية</h3><div class="dur">8 أسابيع</div><p>تمارين بدون معدات من البيت، مناسبة للمبتدئين وأصحاب الوقت الضيق</p></div>
+  </div>
+</section>
+<section>
+  <h2>كيف نعمل معك؟</h2>
+  <div class="sub">How It Works</div>
+  <div class="plan">
+    <div><span class="ic">📋</span><b>1. تقييم أولي</b><br>نقيس وزنك وقياساتك وهدفك ونمط حياتك</div>
+    <div><span class="ic">🥗</span><b>2. خطة مخصصة</b><br>تدريب + تغذية مصممة لجسمك وحدك</div>
+    <div><span class="ic">📈</span><b>3. متابعة أسبوعية</b><br>تعديل الخطة حسب تقدمك أولًا بأول</div>
+  </div>
+</section>
+<section>
+  <h2>عن الأكاديمية</h2>
+  <div class="sub">About FitLife</div>
+  <div class="about">
+    <div class="avatar">🏋️</div>
+    <p>أكاديمية فيت لايف — فريق مدربين معتمدين في اللياقة والتغذية، نؤمن أن النتيجة الحقيقية تأتي من خطة تناسب حياتك أنت، وليس من نسخة جاهزة للجميع.</p>
+  </div>
+</section>
+<section>
+  <h2>📍 موقعنا</h2>
+  <div class="sub">Our Location — Find Us</div>
+  <!-- ملاحظة: في الموقع الحقيقي يُستبدَل هذا التصميم بخريطة جوجل تفاعلية (Google Maps embed) — المعاينة هنا تعمل دون إنترنت -->
+  <div class="map-panel">
+    <div class="map-grid"></div>
+    <div class="map-road-h"></div>
+    <div class="map-road-v"></div>
+    <div class="map-park">🌳 حديقة</div>
+    <div class="map-block">🅿️ موقف سيارات</div>
+    <div class="map-label" style="top: calc(50% + 14px); right: 90px;">شارع المطار</div>
+    <div class="map-label" style="top: 44px; left: calc(50% + 16px);">شارع المرور</div>
+    <div class="map-area">مدينة زايد — أبوظبي</div>
+    <div class="map-pin"><div class="pin-ring"><span class="pin-ic">📍</span></div><span class="pin-tag">أكاديمية فيت لايف — نحن هنا</span></div>
+  </div>
+  <p class="map-addr">📍 شارع المطار، مجمع فيت لايف الرياضي، الطابق الأول — أبوظبي<br>يوميًا من 6 صباحًا حتى 10 مساءً</p>
+  <div style="text-align: center; margin-top: 14px;"><a class="map-btn" href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%83%D8%A7%D8%AF%D9%8A%D9%85%D9%8A%D8%A9%20%D9%81%D9%8A%D8%AA%20%D9%84%D8%A7%D9%8A%D9%81%D8%8C%20%D8%B4%D8%A7%D8%B1%D8%B9%20%D8%A7%D9%84%D9%85%D8%B7%D8%A7%D8%B1%D8%8C%20%D8%A3%D8%A8%D9%88%D8%B8%D8%A8%D9%8A" target="_blank">افتح في خرائط جوجل ↗</a></div>
+</section>
+<section>
+  <div class="testi">“نزلت 9 كيلو في 3 شهور — أول مرة ألتزم بخطة لأنها كانت معمولة على مقاسي.”<br>— مشترك، أبوظبي</div>
+</section>
+<div class="booking">
+  <h2>ابدأ رحلتك اليوم</h2>
+  <p>استشارة أولى مجانية — نحدد هدفك ونرسم خطتك معًا</p>
+  <span class="btn">احجز عبر واتساب</span>
+</div>
+<footer>FitLife Academy — Fitness &amp; Nutrition &nbsp;|&nbsp; نموذج تجريبي خيالي — معاينة فقط، غير قابل للاستخدام</footer>
+</body>
+</html>
