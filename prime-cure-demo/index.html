@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Cure Dental Care — برايم كيور لطب الأسنان | احجز موعدك أونلاين</title>
+<meta name="description" content="عيادة برايم كيور لطب الأسنان — الراحة، أبوظبي. احجز موعدك أونلاين في دقيقة واحدة: اختر الخدمة والطبيب والوقت المناسب، وسيصلك التأكيد عبر واتساب.">
+<style>
+  :root{
+    --teal:#0e7c86; --teal-dark:#0a5a62; --teal-light:#e6f4f5;
+    --ink:#12303a; --muted:#5b7280; --line:#dcebee;
+    --bg:#ffffff; --bg-soft:#f4fafb; --gold:#c9a45c;
+    --radius:16px; --shadow:0 10px 30px rgba(10,90,98,.10);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:"Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.7}
+  [dir="ltr"] body{font-family:"Segoe UI",Tahoma,Arial,sans-serif}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  a{color:var(--teal);text-decoration:none}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0;gap:12px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem;color:var(--ink)}
+  .brand .logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--teal),#12a3ad);display:grid;place-items:center;color:#fff;font-size:1.25rem;flex:none}
+  .brand small{display:block;font-weight:600;color:var(--muted);font-size:.72rem}
+  .nav-links{display:none;gap:22px;font-weight:600;font-size:.95rem}
+  .nav-links a{color:var(--ink)}
+  .nav-links a:hover{color:var(--teal)}
+  @media(min-width:820px){.nav-links{display:flex}}
+  .lang-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font-weight:700;cursor:pointer;color:var(--teal-dark);font-size:.9rem}
+  .btn{display:inline-block;background:var(--teal);color:#fff;padding:13px 28px;border-radius:999px;font-weight:800;font-size:1rem;border:none;cursor:pointer;transition:.2s;box-shadow:var(--shadow)}
+  .btn:hover{background:var(--teal-dark)}
+  .btn.ghost{background:#fff;color:var(--teal-dark);border:1.5px solid var(--teal)}
+  .btn.small{padding:9px 20px;font-size:.92rem}
+
+  /* Hero */
+  .hero{background:linear-gradient(180deg,var(--teal-light),#fff);padding:56px 0 44px;text-align:center}
+  .hero .tag{display:inline-block;background:#fff;border:1px solid var(--line);color:var(--teal-dark);border-radius:999px;padding:5px 16px;font-size:.85rem;font-weight:700;margin-bottom:16px}
+  .hero h1{font-size:2rem;line-height:1.35;margin-bottom:10px}
+  .hero h1 .hl{color:var(--teal)}
+  .hero p{color:var(--muted);max-width:620px;margin:0 auto 26px;font-size:1.05rem}
+  .hero-cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+  .hero-points{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+  .hero-points span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.86rem;font-weight:600}
+  @media(min-width:820px){.hero h1{font-size:2.6rem}}
+
+  /* Sections */
+  section{padding:52px 0}
+  section.soft{background:var(--bg-soft)}
+  h2{font-size:1.55rem;text-align:center;margin-bottom:8px}
+  .sub{text-align:center;color:var(--muted);max-width:640px;margin:0 auto 32px}
+
+  /* Services */
+  .grid{display:grid;grid-template-columns:1fr;gap:16px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  @media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:0 2px 10px rgba(10,90,98,.04)}
+  .card .ic{width:50px;height:50px;border-radius:14px;background:var(--teal-light);display:grid;place-items:center;font-size:1.45rem;margin-bottom:12px}
+  .card h3{font-size:1.08rem;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:.94rem}
+  .card .book-link{display:inline-block;margin-top:12px;font-weight:800;font-size:.9rem}
+
+  /* Steps */
+  .steps{display:grid;grid-template-columns:1fr;gap:16px;counter-reset:step}
+  @media(min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;text-align:center;position:relative}
+  .step .num{width:44px;height:44px;margin:0 auto 12px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:1.15rem;display:grid;place-items:center}
+  .step h3{margin-bottom:6px;font-size:1.05rem}
+  .step p{color:var(--muted);font-size:.93rem}
+
+  /* Doctors */
+  .doc{text-align:center}
+  .doc .avatar{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,var(--teal-light),#cfe9ec);display:grid;place-items:center;font-size:2rem;color:var(--teal-dark)}
+  .doc .ph{display:inline-block;background:#fff7e6;border:1px dashed var(--gold);color:#8a6d1f;border-radius:8px;padding:2px 10px;font-size:.78rem;font-weight:700;margin-top:8px}
+
+  /* Trust */
+  .trust{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:820px){.trust{grid-template-columns:1fr 1fr}}
+  .trust .t{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;align-items:flex-start}
+  .trust .ck{color:var(--teal);font-weight:900;font-size:1.2rem;line-height:1.4}
+  .trust p{color:var(--muted);font-size:.94rem}
+
+  /* Booking form */
+  .booking{background:linear-gradient(180deg,var(--teal-light),#fff)}
+  .form-card{max-width:680px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:28px 24px}
+  .form-card h2{margin-bottom:4px}
+  .form-card .sub{margin-bottom:22px}
+  .row{display:grid;grid-template-columns:1fr;gap:14px}
+  @media(min-width:640px){.row.two{grid-template-columns:1fr 1fr}}
+  label{display:block;font-weight:700;font-size:.9rem;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:.97rem;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--teal)}
+  .field{margin-bottom:14px}
+  .submit{width:100%;font-size:1.05rem;padding:15px}
+  .summary{display:none;margin-top:20px;background:var(--bg-soft);border:1.5px dashed var(--teal);border-radius:var(--radius);padding:20px}
+  .summary.show{display:block}
+  .summary h3{margin-bottom:10px;color:var(--teal-dark)}
+  .summary ul{list-style:none;margin-bottom:16px}
+  .summary li{padding:3px 0;font-size:.96rem}
+  .summary li b{color:var(--ink)}
+  .wa-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:#25d366;color:#fff;font-weight:800;padding:14px;border-radius:999px;font-size:1rem}
+  .wa-btn:hover{background:#1eb856}
+  .note{font-size:.82rem;color:var(--muted);text-align:center;margin-top:12px}
+
+  /* Contact / footer */
+  .contact-grid{display:grid;grid-template-columns:1fr;gap:16px;max-width:820px;margin:0 auto}
+  @media(min-width:820px){.contact-grid{grid-template-columns:1fr 1fr 1fr}}
+  .contact-grid .card{text-align:center}
+  footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;color:var(--muted);font-size:.88rem}
+  .demo-badge{position:fixed;bottom:14px;inset-inline-start:14px;background:var(--ink);color:#fff;font-size:.75rem;font-weight:700;padding:7px 14px;border-radius:999px;opacity:.85;z-index:60}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">
+      <span class="logo">✚</span>
+      <span><span data-ar="برايم كيور لطب الأسنان" data-en="Prime Cure Dental Care">برايم كيور لطب الأسنان</span>
+      <small data-ar="Prime Cure Dental Care — الراحة، أبوظبي" data-en="Al Rahah, Abu Dhabi">Prime Cure Dental Care — الراحة، أبوظبي</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#services" data-ar="خدماتنا" data-en="Services">خدماتنا</a>
+      <a href="#how" data-ar="طريقة الحجز" data-en="How booking works">طريقة الحجز</a>
+      <a href="#doctors" data-ar="أطباؤنا" data-en="Our doctors">أطباؤنا</a>
+      <a href="#contact" data-ar="تواصل معنا" data-en="Contact">تواصل معنا</a>
+    </nav>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button class="lang-btn" id="langToggle" type="button">EN</button>
+      <a class="btn small" href="#book" data-ar="احجز الآن" data-en="Book now">احجز الآن</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="tag" data-ar="📍 الراحة — أبوظبي" data-en="📍 Al Rahah — Abu Dhabi">📍 الراحة — أبوظبي</span>
+    <h1><span data-ar="ابتسامتك تبدأ من هنا…" data-en="Your smile starts here…">ابتسامتك تبدأ من هنا…</span><br>
+    <span class="hl" data-ar="واحجز موعدك أونلاين في دقيقة واحدة" data-en="Book your appointment online in one minute">واحجز موعدك أونلاين في دقيقة واحدة</span></h1>
+    <p data-ar="من غير مكالمات ولا انتظار على واتساب: اختر الخدمة والطبيب والوقت اللي يناسبك من نموذج الحجز، وطلبك يوصلنا منظم — ونأكده معاك على طول."
+       data-en="No phone calls, no waiting on WhatsApp: pick your service, doctor and preferred time in the booking form, and your request reaches us organised — we confirm it with you right away.">من غير مكالمات ولا انتظار على واتساب: اختر الخدمة والطبيب والوقت اللي يناسبك من نموذج الحجز، وطلبك يوصلنا منظم — ونأكده معاك على طول.</p>
+    <div class="hero-cta">
+      <a class="btn" href="#book" data-ar="📅 احجز موعدك الآن" data-en="📅 Book your appointment">📅 احجز موعدك الآن</a>
+      <a class="btn ghost" href="#services" data-ar="استكشف خدماتنا" data-en="Explore our services">استكشف خدماتنا</a>
+    </div>
+    <div class="hero-points">
+      <span data-ar="✔ حجز أونلاين ٢٤ ساعة" data-en="✔ Online booking 24/7">✔ حجز أونلاين ٢٤ ساعة</span>
+      <span data-ar="✔ تأكيد سريع عبر واتساب" data-en="✔ Fast WhatsApp confirmation">✔ تأكيد سريع عبر واتساب</span>
+      <span data-ar="✔ طب أسنان عام وتجميلي" data-en="✔ General & cosmetic dentistry">✔ طب أسنان عام وتجميلي</span>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <h2 data-ar="خدماتنا" data-en="Our services">خدماتنا</h2>
+    <p class="sub" data-ar="رعاية متكاملة لأسنانك في مكان واحد — اختر الخدمة واحجز موعدك مباشرة." data-en="Complete dental care in one place — choose a service and book directly.">رعاية متكاملة لأسنانك في مكان واحد — اختر الخدمة واحجز موعدك مباشرة.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🦷</div>
+        <h3 data-ar="طب الأسنان العام" data-en="General Dentistry">طب الأسنان العام</h3>
+        <p data-ar="كشف شامل، تنظيف وإزالة الجير، حشوات تجميلية وعلاج العصب — أساس ابتسامة صحية." data-en="Full check-ups, cleaning and scaling, aesthetic fillings and root canal treatment — the foundation of a healthy smile.">كشف شامل، تنظيف وإزالة الجير، حشوات تجميلية وعلاج العصب — أساس ابتسامة صحية.</p>
+        <a class="book-link" href="#book" data-svc="general" data-ar="احجز هذه الخدمة ←" data-en="Book this service →">احجز هذه الخدمة ←</a></div>
+      <div class="card"><div class="ic">🔩</div>
+        <h3 data-ar="زراعة الأسنان" data-en="Dental Implants">زراعة الأسنان</h3>
+        <p data-ar="تعويض الأسنان المفقودة بزراعات ثابتة بمظهر ووظيفة طبيعية تدوم." data-en="Replace missing teeth with fixed implants that look and function naturally for years.">تعويض الأسنان المفقودة بزراعات ثابتة بمظهر ووظيفة طبيعية تدوم.</p>
+        <a class="book-link" href="#book" data-svc="implants" data-ar="احجز هذه الخدمة ←" data-en="Book this service →">احجز هذه الخدمة ←</a></div>
+      <div class="card"><div class="ic">😁</div>
+        <h3 data-ar="تقويم الأسنان" data-en="Orthodontics">تقويم الأسنان</h3>
+        <p data-ar="تقويم معدني وشفاف للأطفال والبالغين لابتسامة متناسقة وصحية." data-en="Metal and clear braces for children and adults, for an aligned, healthy smile.">تقويم معدني وشفاف للأطفال والبالغين لابتسامة متناسقة وصحية.</p>
+        <a class="book-link" href="#book" data-svc="ortho" data-ar="احجز هذه الخدمة ←" data-en="Book this service →">احجز هذه الخدمة ←</a></div>
+      <div class="card"><div class="ic">✨</div>
+        <h3 data-ar="تبييض الأسنان" data-en="Teeth Whitening">تبييض الأسنان</h3>
+        <p data-ar="تبييض احترافي آمن لابتسامة أفتح وأكثر إشراقًا في جلسة واحدة." data-en="Safe, professional whitening for a brighter smile in a single session.">تبييض احترافي آمن لابتسامة أفتح وأكثر إشراقًا في جلسة واحدة.</p>
+        <a class="book-link" href="#book" data-svc="whitening" data-ar="احجز هذه الخدمة ←" data-en="Book this service →">احجز هذه الخدمة ←</a></div>
+      <div class="card"><div class="ic">🧒</div>
+        <h3 data-ar="طب أسنان الأطفال" data-en="Kids Dentistry">طب أسنان الأطفال</h3>
+        <p data-ar="رعاية لطيفة وصبورة لأسنان أطفالك، وتجربة مريحة من أول زيارة." data-en="Gentle, patient care for your children's teeth — a comfortable experience from the first visit.">رعاية لطيفة وصبورة لأسنان أطفالك، وتجربة مريحة من أول زيارة.</p>
+        <a class="book-link" href="#book" data-svc="kids" data-ar="احجز هذه الخدمة ←" data-en="Book this service →">احجز هذه الخدمة ←</a></div>
+      <div class="card"><div class="ic">💎</div>
+        <h3 data-ar="تجميل الأسنان والابتسامة" data-en="Cosmetic Dentistry & Smile Design">تجميل الأسنان والابتسامة</h3>
+        <p data-ar="قشرة تجميلية (فينير) وتصميم ابتسامة مصمم خصيصًا لملامحك." data-en="Veneers and smile design tailored to your features.">قشرة تجميلية (فينير) وتصميم ابتسامة مصمم خصيصًا لملامحك.</p>
+        <a class="book-link" href="#book" data-svc="cosmetic" data-ar="احجز هذه الخدمة ←" data-en="Book this service →">احجز هذه الخدمة ←</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW BOOKING WORKS -->
+<section class="soft" id="how">
+  <div class="wrap">
+    <h2 data-ar="الحجز في ٣ خطوات بسيطة" data-en="Booking in 3 simple steps">الحجز في ٣ خطوات بسيطة</h2>
+    <p class="sub" data-ar="من غير ما تتصل أو تستنى رد — طلبك يوصلنا كامل ومنظم." data-en="No calling, no waiting for a reply — your request arrives complete and organised.">من غير ما تتصل أو تستنى رد — طلبك يوصلنا كامل ومنظم.</p>
+    <div class="steps">
+      <div class="step"><div class="num">1</div>
+        <h3 data-ar="املأ نموذج الحجز" data-en="Fill in the booking form">املأ نموذج الحجز</h3>
+        <p data-ar="اسمك ورقم موبايلك، الخدمة والطبيب المفضل، واليوم والوقت المناسبين لك." data-en="Your name and mobile, the service and preferred doctor, and the day and time that suit you.">اسمك ورقم موبايلك، الخدمة والطبيب المفضل، واليوم والوقت المناسبين لك.</p></div>
+      <div class="step"><div class="num">2</div>
+        <h3 data-ar="أكّد عبر واتساب" data-en="Confirm via WhatsApp">أكّد عبر واتساب</h3>
+        <p data-ar="بضغطة واحدة يتحول طلبك لرسالة واتساب جاهزة بكل التفاصيل — ابعتها وخلاص." data-en="One tap turns your request into a ready WhatsApp message with all the details — just send it.">بضغطة واحدة يتحول طلبك لرسالة واتساب جاهزة بكل التفاصيل — ابعتها وخلاص.</p></div>
+      <div class="step"><div class="num">3</div>
+        <h3 data-ar="استلم التأكيد" data-en="Get confirmed">استلم التأكيد</h3>
+        <p data-ar="فريق العيادة يراجع طلبك ويأكد موعدك — ولو الوقت مش متاح يقترح عليك الأقرب." data-en="Our team reviews your request and confirms your appointment — or suggests the nearest alternative.">فريق العيادة يراجع طلبك ويأكد موعدك — ولو الوقت مش متاح يقترح عليك الأقرب.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section id="doctors">
+  <div class="wrap">
+    <h2 data-ar="فريقنا الطبي" data-en="Our medical team">فريقنا الطبي</h2>
+    <p class="sub" data-ar="أطباء متخصصون في طب وتجميل الأسنان — اختر طبيبك المفضل عند الحجز." data-en="Specialists in general and cosmetic dentistry — choose your preferred doctor when booking.">أطباء متخصصون في طب وتجميل الأسنان — اختر طبيبك المفضل عند الحجز.</p>
+    <div class="grid">
+      <div class="card doc"><div class="avatar">👨‍⚕️</div>
+        <h3>[اسم الطبيب الأول]</h3>
+        <p data-ar="طب وتجميل الأسنان" data-en="General & Cosmetic Dentistry">طب وتجميل الأسنان</p>
+        <span class="ph" data-ar="بطاقة تجريبية — تُستبدل ببيانات الطبيب الفعلية" data-en="Demo card — to be replaced with the doctor's real details">بطاقة تجريبية — تُستبدل ببيانات الطبيب الفعلية</span></div>
+      <div class="card doc"><div class="avatar">👩‍⚕️</div>
+        <h3>[اسم الطبيب الثاني]</h3>
+        <p data-ar="زراعة وتقويم الأسنان" data-en="Implants & Orthodontics">زراعة وتقويم الأسنان</p>
+        <span class="ph" data-ar="بطاقة تجريبية — تُستبدل ببيانات الطبيب الفعلية" data-en="Demo card — to be replaced with the doctor's real details">بطاقة تجريبية — تُستبدل ببيانات الطبيب الفعلية</span></div>
+      <div class="card doc"><div class="avatar">🧑‍⚕️</div>
+        <h3>[اسم الطبيب الثالث]</h3>
+        <p data-ar="طب أسنان الأطفال" data-en="Kids Dentistry">طب أسنان الأطفال</p>
+        <span class="ph" data-ar="بطاقة تجريبية — تُستبدل ببيانات الطبيب الفعلية" data-en="Demo card — to be replaced with the doctor's real details">بطاقة تجريبية — تُستبدل ببيانات الطبيب الفعلية</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<section class="soft">
+  <div class="wrap">
+    <h2 data-ar="ليه تختار برايم كيور؟" data-en="Why choose Prime Cure?">ليه تختار برايم كيور؟</h2>
+    <p class="sub"></p>
+    <div class="trust">
+      <div class="t"><span class="ck">✔</span><div><b data-ar="حجز أونلاين في أي وقت" data-en="Book online anytime">حجز أونلاين في أي وقت</b>
+        <p data-ar="النموذج شغال ٢٤ ساعة — احجز بالليل وطلبك ينتظرنا الصبح جاهز، من غير ما يضيع وسط رسايل الشات." data-en="The form works 24/7 — book at midnight and your request is ready for us in the morning, never buried in chat threads.">النموذج شغال ٢٤ ساعة — احجز بالليل وطلبك ينتظرنا الصبح جاهز، من غير ما يضيع وسط رسايل الشات.</p></div></div>
+      <div class="t"><span class="ck">✔</span><div><b data-ar="تأكيد شخصي وسريع" data-en="Personal, fast confirmation">تأكيد شخصي وسريع</b>
+        <p data-ar="كل طلب حجز بيتراجع من فريق العيادة نفسه ويتأكد معاك على واتساب برقم موبايلك." data-en="Every request is reviewed by the clinic team and confirmed with you on WhatsApp.">كل طلب حجز بيتراجع من فريق العيادة نفسه ويتأكد معاك على واتساب برقم موبايلك.</p></div></div>
+      <div class="t"><span class="ck">✔</span><div><b data-ar="كل الخدمات في مكان واحد" data-en="All services in one place">كل الخدمات في مكان واحد</b>
+        <p data-ar="من التنظيف والتبييض لزراعة وتقويم الأسنان وطب أسنان الأطفال — رعاية شاملة لعيلتك كلها." data-en="From cleaning and whitening to implants, orthodontics and kids dentistry — complete care for the whole family.">من التنظيف والتبييض لزراعة وتقويم الأسنان وطب أسنان الأطفال — رعاية شاملة لعيلتك كلها.</p></div></div>
+      <div class="t"><span class="ck">✔</span><div><b data-ar="موقع سهل في قلب الراحة" data-en="Easy to reach in Al Rahah">موقع سهل في قلب الراحة</b>
+        <p data-ar="هتلاقينا في منطقة الراحة بأبوظبي — اضغط على رابط الخريطة تحت وهيوصلك لباب العيادة." data-en="Find us in Al Rahah, Abu Dhabi — tap the map link below for directions to our door.">هتلاقينا في منطقة الراحة بأبوظبي — اضغط على رابط الخريطة تحت وهيوصلك لباب العيادة.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="booking" id="book">
+  <div class="wrap">
+    <div class="form-card">
+      <h2 data-ar="📅 احجز موعدك" data-en="📅 Book your appointment">📅 احجز موعدك</h2>
+      <p class="sub" data-ar="املأ البيانات وهنحوّل طلبك لرسالة واتساب جاهزة للإرسال للعيادة." data-en="Fill in your details and we'll turn your request into a ready-to-send WhatsApp message to the clinic.">املأ البيانات وهنحوّل طلبك لرسالة واتساب جاهزة للإرسال للعيادة.</p>
+      <form id="bookForm" novalidate>
+        <div class="row two">
+          <div class="field"><label for="fName" data-ar="الاسم بالكامل *" data-en="Full name *">الاسم بالكامل *</label>
+            <input id="fName" type="text" required autocomplete="name"></div>
+          <div class="field"><label for="fMobile" data-ar="رقم الموبايل (واتساب) *" data-en="Mobile number (WhatsApp) *">رقم الموبايل (واتساب) *</label>
+            <input id="fMobile" type="tel" required autocomplete="tel" placeholder="05x xxx xxxx"></div>
+        </div>
+        <div class="row two">
+          <div class="field"><label for="fService" data-ar="الخدمة *" data-en="Service *">الخدمة *</label>
+            <select id="fService" required>
+              <option value="" data-ar="— اختر الخدمة —" data-en="— Choose a service —">— اختر الخدمة —</option>
+              <option value="general" data-ar="طب الأسنان العام" data-en="General Dentistry">طب الأسنان العام</option>
+              <option value="implants" data-ar="زراعة الأسنان" data-en="Dental Implants">زراعة الأسنان</option>
+              <option value="ortho" data-ar="تقويم الأسنان" data-en="Orthodontics">تقويم الأسنان</option>
+              <option value="whitening" data-ar="تبييض الأسنان" data-en="Teeth Whitening">تبييض الأسنان</option>
+              <option value="kids" data-ar="طب أسنان الأطفال" data-en="Kids Dentistry">طب أسنان الأطفال</option>
+              <option value="cosmetic" data-ar="تجميل الأسنان والابتسامة" data-en="Cosmetic Dentistry & Smile Design">تجميل الأسنان والابتسامة</option>
+            </select></div>
+          <div class="field"><label for="fDoctor" data-ar="الطبيب المفضل" data-en="Preferred doctor">الطبيب المفضل</label>
+            <select id="fDoctor">
+              <option value="any" data-ar="أول طبيب متاح" data-en="First available doctor">أول طبيب متاح</option>
+              <option value="d1">[اسم الطبيب الأول]</option>
+              <option value="d2">[اسم الطبيب الثاني]</option>
+              <option value="d3">[اسم الطبيب الثالث]</option>
+            </select></div>
+        </div>
+        <div class="row two">
+          <div class="field"><label for="fDate" data-ar="اليوم المفضل *" data-en="Preferred date *">اليوم المفضل *</label>
+            <input id="fDate" type="date" required></div>
+          <div class="field"><label for="fTime" data-ar="الوقت المفضل *" data-en="Preferred time *">الوقت المفضل *</label>
+            <input id="fTime" type="time" required></div>
+        </div>
+        <div class="field"><label for="fNotes" data-ar="ملاحظات (اختياري)" data-en="Notes (optional)">ملاحظات (اختياري)</label>
+          <textarea id="fNotes" rows="3"></textarea></div>
+        <button class="btn submit" type="submit" data-ar="إرسال طلب الحجز" data-en="Send booking request">إرسال طلب الحجز</button>
+        <p class="note" data-ar="بإرسال الطلب هتفتح رسالة واتساب جاهزة ببيانات حجزك — دوس إرسال هناك ويوصلنا طلبك فورًا." data-en="Submitting opens a ready WhatsApp message with your booking details — press send there and your request reaches us instantly.">بإرسال الطلب هتفتح رسالة واتساب جاهزة ببيانات حجزك — دوس إرسال هناك ويوصلنا طلبك فورًا.</p>
+      </form>
+
+      <div class="summary" id="summary">
+        <h3 data-ar="✅ ملخص طلب الحجز" data-en="✅ Your booking request">✅ ملخص طلب الحجز</h3>
+        <ul id="summaryList"></ul>
+        <a class="wa-btn" id="waLink" href="#" target="_blank" rel="noopener">
+          <span data-ar="💬 تأكيد الحجز عبر واتساب" data-en="💬 Confirm booking via WhatsApp">💬 تأكيد الحجز عبر واتساب</span></a>
+        <p class="note" data-ar="دي نسخة تجريبية — استخدمنا رقم الواتساب المعلن للعيادة في الأدلة الطبية، ويتعدل فورًا لو الرقم الرسمي مختلف." data-en="Demo version — we used the WhatsApp number listed for the clinic in medical directories; it can be changed instantly if your official number differs.">دي نسخة تجريبية — استخدمنا رقم الواتساب المعلن للعيادة في الأدلة الطبية، ويتعدل فورًا لو الرقم الرسمي مختلف.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <h2 data-ar="زورنا أو كلمنا" data-en="Visit or contact us">زورنا أو كلمنا</h2>
+    <p class="sub"></p>
+    <div class="contact-grid">
+      <div class="card"><div class="ic">📍</div>
+        <h3 data-ar="العنوان" data-en="Location">العنوان</h3>
+        <p data-ar="منطقة الراحة — أبوظبي، الإمارات" data-en="Al Rahah — Abu Dhabi, UAE">منطقة الراحة — أبوظبي، الإمارات</p>
+        <a class="book-link" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Prime+Cure+Dental+Care+Al+Rahah+Abu+Dhabi" data-ar="الاتجاهات على الخريطة ←" data-en="Get directions →">الاتجاهات على الخريطة ←</a></div>
+      <div class="card"><div class="ic">📞</div>
+        <h3 data-ar="الحجز والاستفسار" data-en="Bookings & enquiries">الحجز والاستفسار</h3>
+        <p data-ar="واتساب / اتصال: ‎+971 58 575 8101" data-en="WhatsApp / Call: +971 58 575 8101">واتساب / اتصال: ‎+971 58 575 8101</p>
+        <a class="book-link" href="#book" data-ar="أو احجز أونلاين من النموذج ←" data-en="Or book online via the form →">أو احجز أونلاين من النموذج ←</a></div>
+      <div class="card"><div class="ic">🕐</div>
+        <h3 data-ar="ساعات العمل" data-en="Working hours">ساعات العمل</h3>
+        <p>[ساعات العمل — تُضاف بيانات العيادة الفعلية هنا]</p>
+        <p data-ar="والحجز الأونلاين متاح ٢٤ ساعة طوال الأسبوع." data-en="Online booking is available 24/7.">والحجز الأونلاين متاح ٢٤ ساعة طوال الأسبوع.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b data-ar="برايم كيور لطب الأسنان" data-en="Prime Cure Dental Care">برايم كيور لطب الأسنان</b> — Prime Cure Dental Care · <span data-ar="الراحة، أبوظبي" data-en="Al Rahah, Abu Dhabi">الراحة، أبوظبي</span></p>
+    <p data-ar="نسخة تجريبية (ديمو) لعرض إمكانيات الموقع — ليست الموقع الرسمي للعيادة بعد." data-en="Demo version showcasing the website concept — not yet the clinic's official website.">نسخة تجريبية (عرض) لعرض إمكانيات الموقع — ليست الموقع الرسمي للعيادة بعد.</p>
+  </div>
+</footer>
+
+<div class="demo-badge" data-ar="نسخة تجريبية — DEMO" data-en="Demo version">نسخة تجريبية — DEMO</div>
+
+<script>
+  /* ===== Clinic WhatsApp number — PLACEHOLDER: replace with the clinic's real
+     WhatsApp number in international format (digits only) at launch. ===== */
+  const CLINIC_WHATSAPP = "971585758101";
+
+  const i18n = {
+    ar: { name:"الاسم", mobile:"رقم الموبايل", service:"الخدمة", doctor:"الطبيب المفضل",
+          date:"اليوم", time:"الوقت", notes:"ملاحظات", any:"أول طبيب متاح",
+          waHead:"طلب حجز موعد — موقع برايم كيور لطب الأسنان",
+          fillAlert:"من فضلك املأ الاسم ورقم الموبايل والخدمة واليوم والوقت." },
+    en: { name:"Name", mobile:"Mobile", service:"Service", doctor:"Preferred doctor",
+          date:"Date", time:"Time", notes:"Notes", any:"First available doctor",
+          waHead:"Appointment request — Prime Cure Dental Care website",
+          fillAlert:"Please fill in your name, mobile, service, date and time." }
+  };
+  let lang = "ar";
+
+  const svcNames = {
+    general:{ar:"طب الأسنان العام",en:"General Dentistry"},
+    implants:{ar:"زراعة الأسنان",en:"Dental Implants"},
+    ortho:{ar:"تقويم الأسنان",en:"Orthodontics"},
+    whitening:{ar:"تبييض الأسنان",en:"Teeth Whitening"},
+    kids:{ar:"طب أسنان الأطفال",en:"Kids Dentistry"},
+    cosmetic:{ar:"تجميل الأسنان والابتسامة",en:"Cosmetic Dentistry & Smile Design"}
+  };
+  const docNames = { any:null, d1:"[اسم الطبيب الأول]", d2:"[اسم الطبيب الثاني]", d3:"[اسم الطبيب الثالث]" };
+
+  // Language toggle: swap every data-ar / data-en string and flip direction
+  document.getElementById("langToggle").addEventListener("click", () => {
+    lang = (lang === "ar") ? "en" : "ar";
+    document.documentElement.lang = lang;
+    document.documentElement.dir = (lang === "ar") ? "rtl" : "ltr";
+    document.getElementById("langToggle").textContent = (lang === "ar") ? "EN" : "عربي";
+    document.querySelectorAll("[data-ar]").forEach(el => {
+      el.textContent = el.dataset[lang];
+    });
+  });
+
+  // Service quick-links preselect the service in the form
+  document.querySelectorAll("[data-svc]").forEach(a => {
+    a.addEventListener("click", () => {
+      document.getElementById("fService").value = a.dataset.svc;
+    });
+  });
+
+  // Booking form → summary + WhatsApp deep link
+  document.getElementById("bookForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    const t = i18n[lang];
+    const name = document.getElementById("fName").value.trim();
+    const mobile = document.getElementById("fMobile").value.trim();
+    const svcKey = document.getElementById("fService").value;
+    const docKey = document.getElementById("fDoctor").value;
+    const date = document.getElementById("fDate").value;
+    const time = document.getElementById("fTime").value;
+    const notes = document.getElementById("fNotes").value.trim();
+    if (!name || !mobile || !svcKey || !date || !time) { alert(t.fillAlert); return; }
+
+    const svc = svcNames[svcKey][lang];
+    const doc = docKey === "any" ? t.any : docNames[docKey];
+
+    const rows = [
+      [t.name, name], [t.mobile, mobile], [t.service, svc],
+      [t.doctor, doc], [t.date, date], [t.time, time]
+    ];
+    if (notes) rows.push([t.notes, notes]);
+
+    document.getElementById("summaryList").innerHTML =
+      rows.map(r => `<li><b>${r[0]}:</b> ${r[1]}</li>`).join("");
+    document.getElementById("summary").classList.add("show");
+
+    const lines = [t.waHead, "—"];
+    rows.forEach(r => lines.push(`${r[0]}: ${r[1]}`));
+    const waUrl = "https://wa.me/" + CLINIC_WHATSAPP + "?text=" + encodeURIComponent(lines.join("\n"));
+    document.getElementById("waLink").href = waUrl;
+    document.getElementById("summary").scrollIntoView({behavior:"smooth", block:"center"});
+  });
+</script>
+</body>
+</html>
