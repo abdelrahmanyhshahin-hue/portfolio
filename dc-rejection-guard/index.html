@@ -1,0 +1,69 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DC Rejection Guard — Submittal Pre-Check</title>
+<style>body{font-family:system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}main{max-width:900px;margin:auto;padding:24px}h1{color:#38bdf8}.card{background:#1e293b;border-radius:14px;padding:18px;margin:14px 0}label{display:block;margin:10px 0 4px;font-size:14px;color:#94a3b8}input,textarea,select{width:100%;padding:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#e2e8f0;box-sizing:border-box}button{background:#0284c7;color:#fff;border:0;padding:12px 18px;border-radius:10px;font-size:16px;cursor:pointer;margin:6px 6px 0 0}button.alt{background:#334155}.risk{border-left:5px solid #ef4444;background:#450a0a;padding:12px;border-radius:8px;margin:10px 0}.warn{border-color:#f59e0b;background:#451a03}.ok{border-color:#22c55e;background:#052e16}.score{font-size:42px;font-weight:800}[dir=rtl] label{text-align:right}</style></head>
+<body><main>
+<button class="alt" onclick="toggleLang()" id="langBtn">العربية</button>
+<h1 id="t_title">🛡️ DC Rejection Guard</h1>
+<p id="t_sub">Pre-check a submittal before it goes to the consultant. Catch the rejection reasons first — fix them, then send once.</p>
+<div class="card">
+<button onclick="loadSample()" id="t_sample">▶ Try the sample submittal (with planted errors)</button>
+<button class="alt" onclick="clearForm()" id="t_clear">Clear</button>
+<label id="t_docno">Document / Submittal No.</label><input id="docno" placeholder="e.g. MAT-EL-0042">
+<label id="t_rev">Revision submitted</label><input id="rev" placeholder="e.g. C">
+<label id="t_exprev">Expected next revision (per register)</label><input id="exprev" placeholder="e.g. D">
+<label id="t_spec">Specification reference cited</label><input id="spec" placeholder="e.g. 26 05 00 Rev 2">
+<label id="t_lspec">Latest approved spec revision</label><input id="lspec" placeholder="e.g. 26 05 00 Rev 4">
+<label id="t_req">Required attachments (one per line)</label><textarea id="req" rows="4"></textarea>
+<label id="t_att">Attachments actually included (one per line)</label><textarea id="att" rows="4"></textarea>
+<label id="t_com">Previous consultant comments (one per line)</label><textarea id="com" rows="3"></textarea>
+<label id="t_resp">Your responses to those comments (one per line, same order)</label><textarea id="resp" rows="3"></textarea>
+<button onclick="check()" id="t_check">Check for rejection risks</button>
+</div>
+<div class="card" id="out" style="display:none"></div>
+<p style="color:#64748b;font-size:13px" id="t_foot">Demo — checks run in your browser, nothing is uploaded.</p>
+</main>
+<script>
+let ar=false;
+const T={en:{title:"🛡️ DC Rejection Guard",sub:"Pre-check a submittal before it goes to the consultant. Catch the rejection reasons first — fix them, then send once.",sample:"▶ Try the sample submittal (with planted errors)",clear:"Clear",docno:"Document / Submittal No.",rev:"Revision submitted",exprev:"Expected next revision (per register)",spec:"Specification reference cited",lspec:"Latest approved spec revision",req:"Required attachments (one per line)",att:"Attachments actually included (one per line)",com:"Previous consultant comments (one per line)",resp:"Your responses to those comments (one per line, same order)",check:"Check for rejection risks",foot:"Demo — checks run in your browser, nothing is uploaded.",lang:"العربية",
+r_rev:(a,b)=>`Wrong revision: you are submitting Rev ${a}, but the register expects Rev ${b}.`,f_rev:"Re-issue at the expected revision and update the transmittal.",
+r_spec:(a,b)=>`Outdated specification: cited “${a}”, latest approved is “${b}”.`,f_spec:"Update all references and re-verify compliance against the latest spec.",
+r_att:x=>`Missing attachment: “${x}” is required but not included.`,f_att:"Attach it before sending — incomplete packages are rejected on receipt.",
+r_com:x=>`Unanswered consultant comment: “${x}” has no response.`,f_com:"Respond to every previous comment, point by point, in the resubmittal.",
+r_doc:"No document number entered.",f_doc:"Add the submittal number so it can be tracked in the register.",
+ready:"✅ Ready to send — no rejection risks found.",notready:"⛔ Do not send yet — fix these first:",fix:"Fix:",score:"Rejection risk"},
+ar:{title:"🛡️ حارس الرفض — Document Control",sub:"افحص الـsubmittal قبل ما يروح للاستشاري. اكتشف أسباب الرفض الأول، صلحها، وابعت مرة واحدة.",sample:"▶ جرّب العينة (فيها أخطاء مزروعة)",clear:"مسح",docno:"رقم المستند / الـSubmittal",rev:"المراجعة المرسلة",exprev:"المراجعة المتوقعة (حسب السجل)",spec:"مرجع المواصفة المذكور",lspec:"أحدث مراجعة معتمدة للمواصفة",req:"المرفقات المطلوبة (سطر لكل مرفق)",att:"المرفقات الموجودة فعلاً (سطر لكل مرفق)",com:"تعليقات الاستشاري السابقة (سطر لكل تعليق)",resp:"ردودك على التعليقات (سطر لكل رد، بنفس الترتيب)",check:"افحص مخاطر الرفض",foot:"نسخة تجريبية — الفحص يتم في متصفحك، لا يُرفع أي شيء.",lang:"English",
+r_rev:(a,b)=>`مراجعة غلط: هتبعت Rev ${a} والسجل متوقع Rev ${b}.`,f_rev:"أعد الإصدار بالمراجعة المتوقعة وحدّث الـtransmittal.",
+r_spec:(a,b)=>`مواصفة قديمة: مذكور «${a}» والأحدث المعتمد «${b}».`,f_spec:"حدّث كل المراجع وأعد التحقق من المطابقة مع أحدث مواصفة.",
+r_att:x=>`مرفق ناقص: «${x}» مطلوب ومش موجود.`,f_att:"أرفقه قبل الإرسال — الحزم الناقصة بتترفض عند الاستلام.",
+r_com:x=>`تعليق استشاري بدون رد: «${x}».`,f_com:"رد على كل تعليق سابق نقطة نقطة في إعادة الإرسال.",
+r_doc:"مفيش رقم مستند.",f_doc:"ضيف رقم الـsubmittal عشان يترصد في السجل.",
+ready:"✅ جاهز للإرسال — مفيش مخاطر رفض.",notready:"⛔ ما تبعتش لسه — صلح دول الأول:",fix:"الإصلاح:",score:"خطر الرفض"}};
+function toggleLang(){ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';const t=T[ar?'ar':'en'];
+for(const k of['title','sub','sample','clear','docno','rev','exprev','spec','lspec','req','att','com','resp','check','foot'])document.getElementById('t_'+k).textContent=t[k];
+document.getElementById('langBtn').textContent=t.lang;if(document.getElementById('out').style.display!=='none')check();}
+const v=id=>document.getElementById(id).value.trim();
+const lines=id=>v(id).split('\n').map(s=>s.trim()).filter(Boolean);
+function loadSample(){
+docno.value='MAT-EL-0042 — Cable Tray System';rev.value='C';exprev.value='D';
+spec.value='26 05 00 Rev 2';lspec.value='26 05 00 Rev 4';
+req.value='Datasheet\nCompliance statement\nTest certificates\nCountry of origin certificate';
+att.value='Datasheet\nCompliance statement\nTest certificates';
+com.value='Provide fire-rating certificate for tray covers\nConfirm galvanizing thickness per spec';
+resp.value='Fire-rating certificate attached (Annex B)';
+check();}
+function clearForm(){for(const id of['docno','rev','exprev','spec','lspec','req','att','com','resp'])document.getElementById(id).value='';out.style.display='none';}
+function check(){const t=T[ar?'ar':'en'],risks=[];
+if(!v('docno'))risks.push([t.r_doc,t.f_doc]);
+if(v('rev')&&v('exprev')&&v('rev').toUpperCase()!==v('exprev').toUpperCase())risks.push([t.r_rev(v('rev'),v('exprev')),t.f_rev]);
+if(v('spec')&&v('lspec')&&v('spec').toLowerCase()!==v('lspec').toLowerCase())risks.push([t.r_spec(v('spec'),v('lspec')),t.f_spec]);
+const att=lines('att').map(s=>s.toLowerCase());
+for(const r of lines('req'))if(!att.includes(r.toLowerCase()))risks.push([t.r_att(r),t.f_att]);
+const resp=lines('resp');
+lines('com').forEach((c,i)=>{if(!resp[i])risks.push([t.r_com(c),t.f_com]);});
+const pct=risks.length?Math.min(95,risks.length*25):0;
+out.style.display='block';
+out.innerHTML=`<div class="score" style="color:${risks.length?'#ef4444':'#22c55e'}">${pct}%</div><p>${t.score}</p><h3>${risks.length?t.notready:t.ready}</h3>`+
+risks.map(r=>`<div class="risk"><b>${r[0]}</b><br>${t.fix} ${r[1]}</div>`).join('')+
+(risks.length?'':`<div class="risk ok">${t.ready}</div>`);
+out.scrollIntoView({behavior:'smooth'});}
+</script></body></html>
