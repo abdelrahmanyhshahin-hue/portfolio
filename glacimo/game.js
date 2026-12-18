@@ -186,6 +186,7 @@ let eco;try{eco=Object.assign(defaultEconomy(),JSON.parse(localStorage.getItem('
 if(!eco.unlocked.includes('glacimo'))eco.unlocked.push('glacimo');
 const saveEco=()=>localStorage.setItem('glacimo-economy-v1',JSON.stringify(eco));
 let lang='en',sound=true,state=createGame((Math.random()*1e9)|0),running=false,last=performance.now();
+const IS_NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 const input={left:false,right:false,axis:0,jumpHeld:false,jumpPressed:false};
 let particles=[],popups=[],shake=0;
 const char=()=>CHARACTERS.find(c=>c.id===eco.selected)||CHARACTERS[0];
@@ -447,7 +448,10 @@ function frame(now){
  for(const pt of particles){pt.t+=dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.vy+=420*dt;}
  particles=particles.filter(p=>p.t<p.life);
  for(const pp of popups)pp.t+=dt;popups=popups.filter(p=>p.t<1.4);
- draw();updateHud();requestAnimationFrame(frame);
+ draw();if(IS_NATIVE){for(const id of['boostBtn','packBtn']){const el=$(id);if(el&&el.closest('.char'))el.closest('.char').style.display='none';}
+ const note=document.querySelector('#shop .note');if(note)note.textContent='Characters are cosmetic only. Skill only — no money can buy your rank.';
+ fetch('https://abdelrahmanyhshahin-hue.github.io/portfolio/glacimo/version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v&&v.androidVersionCode>1)popup(W/2,state.camY+300,'Update available on Google Play','#ffffff');}).catch(()=>{});}
+updateHud();requestAnimationFrame(frame);
 }
 /* --- controls: arrows + space (PC nostalgia), touch buttons --- */
 function pressJump(){if(!running){start();}input.jumpPressed=true;input.jumpHeld=true;}
@@ -513,9 +517,9 @@ function renderShop(){
  $('wallet').textContent='🪙 '+eco.coins+' coins · best floor '+eco.best;
  $('chars').innerHTML=CHARACTERS.map(c=>{
   const owned=eco.unlocked.includes(c.id),sel=eco.selected===c.id;
-  const label=sel?'Selected':owned?'Select':c.unlock==='ad'?'📺 Watch ad':'🪙 '+c.unlock.toLocaleString();
+  const label=sel?'Selected':owned?'Select':c.unlock==='ad'?(IS_NATIVE?'🪙 1,000':'📺 Watch ad'):'🪙 '+c.unlock.toLocaleString();
   return '<div class="char'+(sel?' sel':'')+'"><span class="face">'+c.face+'</span><div><b>'+c.name+'</b><small>'+
-   (c.unlock==='free'?'Free starter':c.unlock==='ad'?'Unlock with 1 rewarded ad':c.unlock.toLocaleString()+' coins')+
+   (c.unlock==='free'?'Free starter':c.unlock==='ad'?(IS_NATIVE?'1,000 coins earned by playing':'Unlock with 1 rewarded ad'):c.unlock.toLocaleString()+' coins')+
    '</small></div><button data-char="'+c.id+'">'+label+'</button></div>';}).join('');
  document.querySelectorAll('[data-char]').forEach(b=>b.onclick=()=>pickChar(b.dataset.char));
  if(eco.boostDay!==today()){eco.boostDay=today();eco.boostUses=0;}
@@ -527,6 +531,7 @@ function fakeAd(done){const b=$('boostBtn');let n=3;b.disabled=true;b.textConten
  const iv=setInterval(()=>{n--;if(n<=0){clearInterval(iv);done();renderShop();}else b.textContent='📺 Ad… '+n;},700);}
 function pickChar(id){const c=CHARACTERS.find(x=>x.id===id);
  if(eco.unlocked.includes(id)){eco.selected=id;saveEco();renderShop();return;}
+ if(c.unlock==='ad'&&IS_NATIVE){if(eco.coins>=1000){eco.coins-=1000;eco.unlocked.push(id);eco.selected=id;saveEco();renderShop();}else popup(W/2,state.camY+300,'Need '+(1000-eco.coins)+' more 🪙','#ff9a9a');return;}
  if(c.unlock==='ad'){fakeAd(()=>{eco.unlocked.push(id);eco.selected=id;saveEco();tone(784,1046,0.25,'triangle',0.15);});return;}
  if(eco.coins>=c.unlock){eco.coins-=c.unlock;eco.unlocked.push(id);eco.selected=id;saveEco();renderShop();}
  else popup(W/2,state.camY+300,'Need '+(c.unlock-eco.coins)+' more 🪙','#ff9a9a');}
@@ -534,5 +539,8 @@ $('boostBtn').onclick=()=>fakeAd(()=>{eco.boostUses++;eco.boostUntil=Date.now()+
 $('packBtn').onclick=()=>{eco.coins+=COIN_PACK.coins;saveEco();renderShop();tone(990,1320,0.25,'triangle',0.15);};
 document.querySelectorAll('[data-shop]').forEach(b=>b.onclick=()=>{renderShop();$('shop').classList.remove('hidden');});
 $('closeShop').onclick=()=>$('shop').classList.add('hidden');
+if(IS_NATIVE){for(const id of['boostBtn','packBtn']){const el=$(id);if(el&&el.closest('.char'))el.closest('.char').style.display='none';}
+ const note=document.querySelector('#shop .note');if(note)note.textContent='Characters are cosmetic only. Skill only — no money can buy your rank.';
+ fetch('https://abdelrahmanyhshahin-hue.github.io/portfolio/glacimo/version.json',{cache:'no-store'}).then(r=>r.json()).then(v=>{if(v&&v.androidVersionCode>1)popup(W/2,state.camY+300,'Update available on Google Play','#ffffff');}).catch(()=>{});}
 updateHud();requestAnimationFrame(frame);
 }
