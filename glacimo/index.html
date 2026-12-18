@@ -29,22 +29,35 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 #rotate{display:none;position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:7;background:#ffd34d;color:#4a3200;font-weight:900;border-radius:999px;padding:8px 16px;white-space:nowrap;font-size:13px}
 @media(orientation:portrait){#wrap{height:calc(100dvw*9/16)}#rotate{display:block}#touch button{width:54px;height:54px;font-size:22px}.overlay{gap:6px;padding:8px}.overlay p{display:none}}
 @media(max-height:430px){.overlay{gap:7px;padding:10px}.overlay h2{font-size:26px}button{padding:9px 18px}#themeTag{top:42px}#ver{top:68px}}
+#ranking{position:fixed;inset:0;z-index:21;background:#02182bd9;display:flex;align-items:center;justify-content:center;padding:14px}
+#rankCard{background:#07304e;border:2px solid #ffd34d88;border-radius:20px;max-width:460px;width:100%;max-height:92vh;overflow:auto;padding:18px}
+.rankRow{display:flex;gap:10px;align-items:center;background:#ffffff14;border-radius:12px;padding:8px 12px;margin:6px 0;font-weight:700;font-size:14px}
+.rankRow.me{outline:2px solid #ffd34d;background:#ffd34d2b}.rankRow .rk{color:#ffd34d;min-width:38px}.rankRow .rn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#rankName{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 12px;width:62%}
+#rankCard .row{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}#rankCard button{padding:10px 16px;font-size:14px}
 </style></head><body>
 <h1>🧢 Tower Jump: Glacimo</h1><p id="sub">Landscape · tap = tiny step · hold = run fast · jump higher · stack combos</p>
 <div id="wrap"><canvas id="game" width="800" height="450"></canvas>
 <div class="hud"><span class="pill" id="floorPill">🏔️ 0</span><span class="pill" id="combo">COMBO ×0</span><span class="pill" id="coinPill">🪙 0</span></div>
 <div id="themeTag">Glacier Dawn</div>
 <div class="overlay" id="startOverlay"><h2>Climb the ice tower!</h2>
-<p>The faster you run, the higher you jump. Land 2+ floors up, again and again, to stack combos and flip.</p>
+<p><b>💪 Skill only — no money can buy your rank!</b></p><p>The faster you run, the higher you jump. Land 2+ floors up, again and again, to stack combos and flip.</p>
 <div><kbd>◀</kbd> <kbd>▶</kbd> run &nbsp; <kbd>SPACE</kbd> jump</div>
-<button id="startBtn">▶ Start climbing</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div>
+<button id="startBtn">▶ Start climbing</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button><button class="ghost" data-rank>🏆 Ranking</button></div>
 <div class="overlay hidden" id="overOverlay"><h2>You fell!</h2><p id="overStats"></p>
-<button id="againBtn">↻ Climb again</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div class="grp"><button id="btnLeft">◀</button><button id="btnRight">▶</button></div><div class="grp"><button id="btnJump">⬆</button></div></div><div id="ver">v5 · FULLSCREEN · tap = tiny step, hold = run</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
+<button id="againBtn">↻ Climb again</button><button class="ghost" data-rank>🏆 Ranking</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div class="grp"><button id="btnLeft">◀</button><button id="btnRight">▶</button></div><div class="grp"><button id="btnJump">⬆</button></div></div><div id="ver">v6 · RANKING · tap = tiny step, hold = run</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
 
-<div id="bar"><button class="ghost" id="soundBtn">🔊 Sound on</button><button class="ghost" id="langBtn">العربية</button><button class="ghost" data-shop>🛒 Shop</button></div>
+<div id="bar"><button class="ghost" id="soundBtn">🔊 Sound on</button><button class="ghost" id="langBtn">العربية</button><button class="ghost" data-shop>🛒 Shop</button><button class="ghost" data-rank>🏆 Rank</button></div>
 <div id="shop" class="hidden"><div id="shopCard"><h2>🧢 Characters &amp; coins</h2><p id="wallet"></p><div id="chars"></div>
 <div class="char"><span class="face">✖️2️⃣</span><div><b>Coin boost</b><small id="boostInfo"></small></div><button id="boostBtn">Watch ad</button></div>
 <div class="char"><span class="face">🪙</span><div><b>8,000 coins</b><small>Starter pack · $8.99</small></div><button id="packBtn">$8.99</button></div>
 <p class="note">Web prototype: ads and purchases are clearly-labelled simulations — no real charge. Characters are cosmetic only, never pay-to-win.</p>
 <button id="closeShop">Close</button></div></div>
-<script src="game.js?v=v5-fullscreen-20261218"></script></body></html>
+<div id="ranking" class="hidden"><div id="rankCard"><h2>🏆 Climbers Ranking</h2><p><b>💪 Skill only — no money can buy your rank!</b><br>المهارة بس — مفيش فلوس تشتري رانكك!</p>
+<p id="rankStatus" class="note">Sign in to join the ranking</p>
+<div class="row"><button id="rankLogin">Sign in with Google</button><button class="ghost" id="rankGuest">Play as guest</button><button class="ghost hidden" id="rankLogout">Sign out</button></div>
+<div class="row hidden" id="rankNameRow"><input id="rankName" maxlength="24" placeholder="Your climber name"><button id="rankSaveName">Save name</button></div>
+<div id="rankList"><p class="note">Loading…</p></div>
+<p class="note">Ranked by best floor, then score. Your best run is saved automatically when you fall.</p>
+<button id="closeRank">Close</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ranking.js?v=v6-ranking-20261218"></script><script src="game.js?v=v5-fullscreen-20261218"></script></body></html>

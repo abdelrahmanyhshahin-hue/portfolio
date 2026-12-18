@@ -213,7 +213,7 @@ function gameOver(){running=false;
   ' · '+(lang==='ar'?'أفضل كومبو ×':'best combo ×')+state.bestCombo+
   ' · +'+(reward+bonus)+' 🪙'+(bonus?' (x2!)':'')+
   ' · '+(lang==='ar'?'الأفضل ':'best ')+eco.best;
- $('overOverlay').classList.remove('hidden');updateHud();}
+ $('overOverlay').classList.remove('hidden');updateHud();if(window.GlacimoRanking)GlacimoRanking.submit(state);}
 /* --- drawing --- */
 function rr(x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
 function draw(){
