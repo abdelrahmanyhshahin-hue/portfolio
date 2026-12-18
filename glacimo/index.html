@@ -4,29 +4,31 @@
 <title>Tower Jump Offline: Glacimo — Ice Climb Game</title>
 <meta name="description" content="Glacimo is a free offline ice tower jump game. Run, build momentum, leap floor after floor, stack combos, flip through aurora themes and climb as high as you can.">
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;font-family:system-ui,sans-serif;background:#04182b;color:#eaf7ff;display:flex;flex-direction:column;align-items:center;padding:10px 8px 18px}
-h1{margin:2px 0 0;font-size:clamp(22px,6vw,34px);text-align:center}#sub{margin:2px 0 8px;opacity:.92;text-align:center}
-#wrap{position:relative;width:min(98vw,calc((100dvh - 118px)*16/9),1060px);aspect-ratio:16/9;border-radius:20px;overflow:hidden;border:2px solid #9fdcff55;box-shadow:0 20px 50px #000a;background:#0a4a73}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%}body{margin:0;font-family:system-ui,sans-serif;background:#04182b;color:#eaf7ff;display:flex;align-items:center;justify-content:center;padding:0;height:100dvh;overflow:hidden;overscroll-behavior:none}
+h1,#sub{display:none}
+#wrap{position:relative;width:100dvw;height:100dvh;overflow:hidden;background:#0a4a73;flex:none}
 canvas{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;top:8px;left:8px;right:8px;display:flex;gap:6px;justify-content:space-between;pointer-events:none;z-index:3}
+.hud{position:absolute;top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));display:flex;gap:6px;justify-content:space-between;pointer-events:none;z-index:3}
 .pill{background:#02182bcc;border:1px solid #ffffff38;border-radius:999px;padding:5px 11px;font-weight:800;font-size:14px}#combo{color:#ffd34d;min-width:96px;text-align:center}
 #themeTag{position:absolute;top:46px;left:50%;transform:translateX(-50%);z-index:3;pointer-events:none;background:#02182b99;border-radius:999px;padding:3px 12px;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;white-space:nowrap}
-.overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center;text-align:center;padding:22px;background:linear-gradient(180deg,#02182b55,#02182bd9)}
-.overlay h2{margin:0;font-size:clamp(28px,8vw,42px)}.overlay p{margin:0;max-width:335px;line-height:1.45;font-weight:600}
+.overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:14px;background:linear-gradient(180deg,#02182b55,#02182bd9)}
+.overlay h2{margin:0;font-size:clamp(24px,7dvh,42px)}.overlay p{margin:0;max-width:460px;line-height:1.4;font-weight:600;font-size:clamp(13px,3.6dvh,16px)}
 kbd{background:#eaf7ff;color:#06405f;border-radius:6px;padding:2px 8px;font-weight:800;box-shadow:0 3px 0 #9fc6da}
 button{font:inherit;font-weight:800;border:0;border-radius:13px;padding:12px 22px;cursor:pointer;background:#ffd34d;color:#4a3200;box-shadow:0 4px 0 #c79a1e}
 button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden{display:none!important}
-#touch{position:absolute;inset:auto 10px 10px 10px;z-index:6;display:flex;justify-content:space-between;pointer-events:none}
-#touch .grp{display:flex;gap:10px;pointer-events:auto}
-#touch button{width:74px;height:74px;border-radius:50%;font-size:26px;opacity:.88;background:#ffffff22;color:#fff;box-shadow:0 4px 0 #0007;touch-action:none;user-select:none}#touch button.on{background:#ffd34d;color:#4a3200}
-#bar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;justify-content:center}#bar button{padding:9px 15px;font-size:14px}
+#touch{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:space-between;pointer-events:none}
+#touch .grp{display:flex;gap:12px;pointer-events:auto}
+#touch button{width:clamp(58px,17dvh,82px);height:clamp(58px,17dvh,82px);border-radius:50%;font-size:28px;opacity:.9;background:#ffffff26;color:#fff;box-shadow:0 4px 0 #0007;touch-action:none;user-select:none;-webkit-user-select:none}#touch button.on{background:#ffd34d;color:#4a3200}
+#bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:9;display:flex;gap:6px;justify-content:center}
+#bar button{padding:7px 12px;font-size:12px;border-radius:999px;opacity:.92}
 #shop{position:fixed;inset:0;z-index:20;background:#02182bd9;display:flex;align-items:center;justify-content:center;padding:14px}
 #shopCard{background:#07304e;border:2px solid #9fdcff66;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:18px}
 .char{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:14px;padding:10px;margin:8px 0}.char .face{font-size:32px}.char b{display:block}.char small{opacity:.85}
 .char button{margin-left:auto;padding:9px 13px;font-size:13px;white-space:nowrap}.char.sel{outline:2px solid #ffd34d}.note{font-size:12px;opacity:.8}
-#ver{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);z-index:4;font-size:11px;font-weight:800;background:#02182bcc;border-radius:999px;padding:3px 10px;pointer-events:none;white-space:nowrap}
-#rotate{display:none;position:absolute;top:78px;left:50%;transform:translateX(-50%);z-index:7;background:#ffd34d;color:#4a3200;font-weight:900;border-radius:999px;padding:8px 16px;white-space:nowrap}
-@media(orientation:portrait){#rotate{display:block}#wrap{width:98vw}}
+#ver{position:absolute;top:74px;left:50%;transform:translateX(-50%);z-index:4;font-size:11px;font-weight:800;background:#02182bcc;border-radius:999px;padding:3px 10px;pointer-events:none;white-space:nowrap}
+#rotate{display:none;position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:7;background:#ffd34d;color:#4a3200;font-weight:900;border-radius:999px;padding:8px 16px;white-space:nowrap;font-size:13px}
+@media(orientation:portrait){#wrap{height:calc(100dvw*9/16)}#rotate{display:block}#touch button{width:54px;height:54px;font-size:22px}.overlay{gap:6px;padding:8px}.overlay p{display:none}}
+@media(max-height:430px){.overlay{gap:7px;padding:10px}.overlay h2{font-size:26px}button{padding:9px 18px}#themeTag{top:42px}#ver{top:68px}}
 </style></head><body>
 <h1>🧢 Tower Jump: Glacimo</h1><p id="sub">Landscape · tap = tiny step · hold = run fast · jump higher · stack combos</p>
 <div id="wrap"><canvas id="game" width="800" height="450"></canvas>
@@ -37,7 +39,7 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 <div><kbd>◀</kbd> <kbd>▶</kbd> run &nbsp; <kbd>SPACE</kbd> jump</div>
 <button id="startBtn">▶ Start climbing</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div>
 <div class="overlay hidden" id="overOverlay"><h2>You fell!</h2><p id="overStats"></p>
-<button id="againBtn">↻ Climb again</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div class="grp"><button id="btnLeft">◀</button><button id="btnRight">▶</button></div><div class="grp"><button id="btnJump">⬆</button></div></div><div id="ver">v4 · LANDSCAPE · tap = tiny step, hold = run</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
+<button id="againBtn">↻ Climb again</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div class="grp"><button id="btnLeft">◀</button><button id="btnRight">▶</button></div><div class="grp"><button id="btnJump">⬆</button></div></div><div id="ver">v5 · FULLSCREEN · tap = tiny step, hold = run</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
 
 <div id="bar"><button class="ghost" id="soundBtn">🔊 Sound on</button><button class="ghost" id="langBtn">العربية</button><button class="ghost" data-shop>🛒 Shop</button></div>
 <div id="shop" class="hidden"><div id="shopCard"><h2>🧢 Characters &amp; coins</h2><p id="wallet"></p><div id="chars"></div>
@@ -45,4 +47,4 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 <div class="char"><span class="face">🪙</span><div><b>8,000 coins</b><small>Starter pack · $8.99</small></div><button id="packBtn">$8.99</button></div>
 <p class="note">Web prototype: ads and purchases are clearly-labelled simulations — no real charge. Characters are cosmetic only, never pay-to-win.</p>
 <button id="closeShop">Close</button></div></div>
-<script src="game.js?v=v4-landscape-20261218"></script></body></html>
+<script src="game.js?v=v5-fullscreen-20261218"></script></body></html>

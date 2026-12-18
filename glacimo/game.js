@@ -4,8 +4,8 @@
    Momentum is king: the faster you run, the higher you leap.
    Land 2+ floors up on consecutive jumps to stack COMBOS and flip.
    Original character: a kid climber in an ice cap — no copied assets. */
-const W=800,H=450,FLOOR_H=84,GRAV=2300;
-const BUILD='v4-landscape-20261218';
+let W=800;const H=450,FLOOR_H=84,GRAV=2300;
+const BUILD='v5-fullscreen-20261218';
 const THEMES=[
  {from:0,  name:'Glacier Dawn', sky:['#7fd4ff','#dff6ff'],far:'#bfe9ff',plat:'#8fd8f2',top:'#ffffff',accent:'#ff7847',dark:'#0a4a73'},
  {from:50, name:'Frozen Forest',sky:['#2e7d6b','#c9f2df'],far:'#9fd8bd',plat:'#6fc7a5',top:'#f4fff8',accent:'#ffd34d',dark:'#123f35'},
@@ -150,6 +150,13 @@ if(typeof module!=='undefined')module.exports={BUILD,W,H,FLOOR_H,THEMES,themeFor
 /* ---------- Browser UI ---------- */
 if(typeof document!=='undefined'){
 const $=id=>document.getElementById(id),cv=$('game'),ctx=cv.getContext('2d');
+/* FULLSCREEN FIT: widen the world to the phone's real aspect ratio so
+   the game fills the whole landscape screen with zero distortion. */
+function fitScreen(){const a=innerWidth/Math.max(1,innerHeight);
+ W=a>1?Math.max(800,Math.min(1100,Math.round(H*a))):800;cv.width=W;cv.height=H;
+ try{if(state){if(state.platforms[0])state.platforms[0].w=W;
+  state.player.x=Math.max(30,Math.min(W-30,state.player.x));}}catch(e){}}
+fitScreen();addEventListener('resize',fitScreen);addEventListener('orientationchange',()=>setTimeout(fitScreen,60));
 let eco;try{eco=Object.assign(defaultEconomy(),JSON.parse(localStorage.getItem('glacimo-economy-v1')||'{}'));}catch(e){eco=defaultEconomy();}
 if(!eco.unlocked.includes('glacimo'))eco.unlocked.push('glacimo');
 const saveEco=()=>localStorage.setItem('glacimo-economy-v1',JSON.stringify(eco));
