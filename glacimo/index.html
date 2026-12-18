@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ice Merge Puzzle: Glacimo — Free Ice Block Puzzle Game</title>
+<meta name="description" content="Glacimo is a free ice merge puzzle game. Swipe to slide ice blocks, merge equal cubes, and reach the target in 10 hand-crafted levels. Play in English or Arabic, no download.">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+ background:linear-gradient(180deg,#06283f,#0a4a73 55%,#0e6ea8);color:#eaf7ff;
+ min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:14px 10px 28px}
+h1{margin:6px 0 2px;font-size:clamp(24px,6vw,38px);letter-spacing:.5px;text-shadow:0 2px 12px #0008}
+#sub{margin:0 0 12px;opacity:.9;font-size:clamp(13px,3.6vw,16px);text-align:center}
+.hud{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.hud span{background:#ffffff1f;border:1px solid #ffffff33;border-radius:999px;padding:5px 13px;font-weight:600;font-size:14px}
+#boardWrap{position:relative;width:min(94vw,480px)}
+#board{display:grid;gap:6px;background:#04263dcc;border:2px solid #9fdcff66;border-radius:18px;
+ padding:8px;touch-action:none;box-shadow:0 18px 44px #0009}
+.cell{aspect-ratio:1;background:#ffffff14;border-radius:12px;display:flex;align-items:center;justify-content:center}
+.cell.wall{background:repeating-linear-gradient(45deg,#274b63,#274b63 6px,#1d3a4e 6px,#1d3a4e 12px);border-radius:8px}
+.cube{width:92%;height:92%;border-radius:14px;display:flex;align-items:center;justify-content:center;
+ font-weight:800;color:#04314f;box-shadow:inset 0 -6px 0 #0002,0 4px 10px #0006;user-select:none}
+.cube.pop{animation:pop .22s ease}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.14)}100%{transform:scale(1)}}
+#overlay{position:absolute;inset:0;display:none;flex-direction:column;gap:14px;align-items:center;justify-content:center;
+ background:#032338d9;border-radius:18px;text-align:center;padding:20px;z-index:2}
+#overlayMsg{font-size:clamp(20px,5.5vw,28px);font-weight:800;white-space:pre-line}
+button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:11px 20px;cursor:pointer;
+ background:#ffd34d;color:#4a3200;box-shadow:0 4px 0 #c79a1e}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #c79a1e}
+.controls{display:flex;gap:10px;margin:14px 0 6px;align-items:center}
+.controls button{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da;padding:10px 16px}
+.pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center;margin:8px 0}
+.pad button{padding:13px 0;font-size:20px;background:#ffffff26;color:#fff;box-shadow:0 4px 0 #0006}
+.pad .sp{visibility:hidden}
+#levels{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:10px;max-width:480px}
+.lvlBtn{width:40px;height:40px;padding:0;border-radius:50%;background:#ffffff26;color:#fff;box-shadow:none}
+.lvlBtn.active{background:#ffd34d;color:#4a3200}
+.lvlBtn:disabled{opacity:.3;cursor:default}
+footer{margin-top:16px;font-size:12px;opacity:.75;text-align:center}
+#econBar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0 4px}
+#boostBtn{background:#5cffc0;color:#04382a;box-shadow:0 4px 0 #2ea87e}
+#boostBtn:disabled{opacity:.45;cursor:default}
+#characters{width:min(94vw,480px);margin-top:14px;background:#04263d99;border:1px solid #9fdcff44;
+ border-radius:18px;padding:14px}
+#characters h2{margin:0 0 4px;font-size:20px;text-align:center}
+#econMsg{min-height:20px;text-align:center;font-size:14px;opacity:.95;margin:4px 0 8px}
+#charGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
+.charCard{background:#ffffff14;border:2px solid #ffffff2a;border-radius:14px;padding:12px 8px;text-align:center}
+.charCard.selected{border-color:#ffd34d;background:#ffd34d26}
+.charCard .face{font-size:44px;line-height:1.15}
+.charCard .cname{font-weight:800;margin:4px 0 2px}
+.charCard .cprice{font-size:13px;opacity:.9;min-height:18px;margin-bottom:8px}
+.charCard button{padding:8px 12px;font-size:14px}
+.charCard button:disabled{opacity:.45;cursor:default}
+#packCard{margin-top:12px;background:linear-gradient(135deg,#ffd34d33,#ff9d4d33);
+ border:2px solid #ffd34d88;border-radius:14px;padding:12px;text-align:center}
+#packCard .pname{font-weight:800;font-size:17px}
+#packCard button{margin-top:8px}
+#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;
+ background:#02182acc;z-index:10;padding:18px}
+#modalBox{background:#073453;border:2px solid #9fdcff66;border-radius:18px;max-width:420px;width:100%;
+ padding:22px;text-align:center;box-shadow:0 18px 44px #000a}
+#modalMsg{font-size:18px;font-weight:700;margin-bottom:8px;white-space:pre-line}
+#modalSub{font-size:13px;opacity:.85;margin-bottom:16px;white-space:pre-line}
+#modalBtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#modalBtns .ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}
+#modalBtns button:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<h1 id="title">Ice Merge Puzzle: Glacimo</h1>
+<p id="sub"></p>
+<div class="hud">
+  <span id="lvlLabel"></span><span id="targetLabel"></span>
+  <span id="movesLabel"></span><span id="scoreLabel"></span>
+  <span id="charLabel"></span><span id="coinsLabel"></span>
+</div>
+<div id="boardWrap">
+  <div id="board"></div>
+  <div id="overlay"><div id="overlayMsg"></div><button id="overlayBtn"></button></div>
+</div>
+<div class="pad" dir="ltr">
+  <span class="sp"></span><button data-dir="2" aria-label="Up">▲</button><span class="sp"></span>
+  <button data-dir="0" aria-label="Left">◀</button><button data-dir="3" aria-label="Down">▼</button><button data-dir="1" aria-label="Right">▶</button>
+</div>
+<div class="controls">
+  <button id="undoBtn"></button><button id="restartBtn"></button><button id="langBtn">عربي / EN</button>
+</div>
+<div id="levels"></div>
+<div id="econBar"><button id="boostBtn"></button></div>
+<section id="characters">
+  <h2 id="charTitle"></h2>
+  <div id="econMsg" role="status"></div>
+  <div id="charGrid"></div>
+  <div id="packCard">
+    <div class="pname" id="packName"></div>
+    <div id="packDesc"></div>
+    <button id="packBtn"></button>
+  </div>
+</section>
+<div id="modal"><div id="modalBox">
+  <div id="modalMsg"></div><div id="modalSub"></div>
+  <div id="modalBtns">
+    <button id="modalPrimary"></button>
+    <button id="modalSecondary" class="ghost"></button>
+  </div>
+</div></div>
+<footer>Glacimo · BP Games · Swipe, arrow keys, or WASD · Z = undo · R = restart</footer>
+<script>
+'use strict';
+/* Ice Merge Puzzle: Glacimo — deterministic slide-and-merge prototype.
+   Swipe / arrow keys: every ice cube slides until a wall or another cube.
+   Two equal cubes merge into one cube of double value (once per move).
+   No random spawns: every level is a pure puzzle. Reach the target cube
+   within the move limit. a=2 b=4 c=8 d=16 e=32 f=64 g=128 h=256, #=wall */
+const LEVELS = [
+  { name:'First Freeze', target:2, moves:5, map:[
+    '....',
+    'a..a',
+    '....',
+    '....']},
+  { name:'Four Corners', target:3, moves:6, map:[
+    'a..a',
+    '....',
+    '....',
+    'a..a']},
+  { name:'Ice Wall', target:3, moves:11, map:[
+    '..a..',
+    '.aa..',
+    '...a.',
+    '....#',
+    '.#...']},
+  { name:'Twin Peaks', target:4, moves:9, map:[
+    '#....b',
+    '.....b',
+    '.#..a.',
+    'b..b..',
+    '#.....',
+    '......']},
+  { name:'The Glacier', target:4, moves:9, map:[
+    '.....a',
+    '...#..',
+    '..a...',
+    'aa....',
+    '.a.##a',
+    'a....a']},
+  { name:'Frozen Lake', target:5, moves:10, map:[
+    'c#..c..',
+    '..#....',
+    '.......',
+    '..cc..a',
+    '.......',
+    '.#.....']},
+  { name:'Crystal Maze', target:5, moves:9, map:[
+    'bb.....',
+    '.....b.',
+    'b......',
+    '....#..',
+    '.......',
+    'b#.b.b.',
+    '..b#...']},
+  { name:'Aurora Ice', target:6, moves:9, map:[
+    '.a.c...',
+    '.dc...#',
+    '.......',
+    '.......',
+    '.c#....',
+    '...d...',
+    '..#..#c']},
+  { name:'Deep Freeze', target:6, moves:10, map:[
+    '#..#....',
+    '#c......',
+    '..c....c',
+    '..c..c..',
+    '.....c..',
+    '....c...',
+    '....c.#.']},
+  { name:'Glacimo Crown', target:7, moves:9, map:[
+    '....d...#',
+    'e...#....',
+    '.........',
+    '.....e...',
+    'd....#e..',
+    '...##..e.',
+    '.........']},
+];
+
+function parseLevel(level){
+  const h=level.map.length, w=level.map[0].length, walls=new Set(), cubes=[];
+  level.map.forEach((row,y)=>{ [...row].forEach((ch,x)=>{
+    if(ch==='#') walls.add(x+','+y);
+    else if(ch>='a'&&ch<='h') cubes.push({x,y,e:ch.charCodeAt(0)-96});
+  });});
+  return {w,h,walls,cubes};
+}
+const key=(x,y)=>x+','+y;
+function slide(state,dir){ // dir: 0 left 1 right 2 up 3 down
+  const {w,h,walls}=state;
+  const dx=[-1,1,0,0][dir], dy=[0,0,-1,1][dir];
+  const horiz=dx!==0;
+  const lines=horiz?h:w;
+  let out=[], moved=false, gained=0;
+  for(let i=0;i<lines;i++){
+    // cells of this line in slide order (front first)
+    const cells=[];
+    const len=horiz?w:h;
+    for(let j=0;j<len;j++){
+      const t=(dx===1||dy===1)?len-1-j:j;
+      cells.push(horiz?{x:t,y:i}:{x:i,y:t});
+    }
+    let segment=[]; // cubes waiting to be placed, front-first
+    const flush=(segCells)=>{
+      let placed=[], lastMerged=false;
+      for(const c of segment){
+        const prev=placed[placed.length-1];
+        if(prev && prev.e===c.e && !lastMerged){
+          prev.e+=1; gained+=Math.pow(2,prev.e); lastMerged=true; moved=true;
+        } else { placed.push({e:c.e}); lastMerged=false; }
+      }
+      placed.forEach((p,idx)=>{
+        const cell=segCells[idx];
+        out.push({x:cell.x,y:cell.y,e:p.e});
+      });
+      segment=[];
+    };
+    let segCells=[];
+    for(const cell of cells){
+      if(walls.has(key(cell.x,cell.y))){ flush(segCells); segCells=[]; }
+      else {
+        segCells.push(cell);
+        const cube=state.cubes.find(c=>c.x===cell.x&&c.y===cell.y);
+        if(cube) segment.push(cube);
+      }
+    }
+    flush(segCells);
+  }
+  const sig=s=>s.map(c=>c.x+','+c.y+','+c.e).sort().join('|');
+  if(sig(out)!==sig(state.cubes)) moved=true;
+  return {w,h,walls,cubes:out,moved,gained};
+}
+const isWin=(state,target)=>state.cubes.some(c=>c.e>=target);
+const anyMove=state=>[0,1,2,3].some(d=>slide(state,d).moved);
+
+/* ---------------- Economy: characters, coins, rewarded ads, coin pack ----
+   Characters are cosmetic only (avatar + accent colour): no gameplay power,
+   so nothing here is pay-to-win. Coin income is tuned so finishing all 10
+   prototype levels once (~1,000 coins max) cannot buy the first coin
+   character (1,500) on day one; it takes repeat play across days, helped
+   by the optional x2 rewarded-ad boost (15 min, max 3 activations/day,
+   bonus capped per activation so speed-running cannot farm it dry).
+   The single starter coin pack ($8.99 = 8,000 coins) buys a good
+   character outright (Crystal Bear, 7,500) with a little left over. */
+const CHARACTERS=[
+  {id:'glacimo',     emoji:'🐧', accent:'#5cc4ff', unlock:'default', price:0,
+   name:{en:'Glacimo',ar:'جلاسيمو'}},
+  {id:'snowy-owl',   emoji:'🦉', accent:'#c9b8ff', unlock:'ad',      price:0,
+   name:{en:'Snowy Owl',ar:'بومة الثلج'}},
+  {id:'frost-fox',   emoji:'🦊', accent:'#ffb35c', unlock:'coins',   price:1500,
+   name:{en:'Frost Fox',ar:'ثعلب الصقيع'}},
+  {id:'aurora-seal', emoji:'🦭', accent:'#5cffc0', unlock:'coins',   price:3500,
+   name:{en:'Aurora Seal',ar:'فقمة الشفق'}},
+  {id:'crystal-bear',emoji:'🐻‍❄️',accent:'#e8f6ff', unlock:'coins',   price:7500,
+   name:{en:'Crystal Bear',ar:'الدب البلوري'}},
+  {id:'golden-glacimo',emoji:'👑',accent:'#ffd34d',unlock:'coins',  price:15000,
+   name:{en:'Golden Glacimo',ar:'جلاسيمو الذهبي'}},
+];
+const COIN_PACK={id:'glacimo_coins_8000',coins:8000,priceUSD:8.99};
+const BOOST={durationMs:15*60*1000,maxPerDay:3,bonusCap:250};
+const dayKey=now=>{const d=new Date(now);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();};
+const cloneEcon=e=>JSON.parse(JSON.stringify(e));
+function defaultEconomy(){
+  return {coins:0,owned:['glacimo'],selected:'glacimo',clearedLevels:[],
+          boost:{date:null,uses:0,expiresAt:0,bonusEarned:0}};
+}
+function levelCoinReward(lvl,firstClear,movesLeft){
+  const base=25+15*lvl;                                  // L1=25 … L10=160
+  const moveBonus=Math.min(Math.max(movesLeft,0),5)*2;   // up to +10
+  const subtotal=base+moveBonus;
+  return firstClear?subtotal:Math.ceil(subtotal*0.3);    // replays pay 30%
+}
+function boostStatus(econ,now){
+  const usesToday=econ.boost.date===dayKey(now)?econ.boost.uses:0;
+  const active=now<econ.boost.expiresAt;
+  return {usesToday,usesLeft:Math.max(0,BOOST.maxPerDay-usesToday),active,
+          remainingMs:active?econ.boost.expiresAt-now:0};
+}
+function activateBoost(econ,now){
+  const st=boostStatus(econ,now);
+  if(st.active) return {ok:false,reason:'already-active',econ};
+  if(st.usesLeft<=0) return {ok:false,reason:'daily-limit',econ};
+  const next=cloneEcon(econ);
+  next.boost={date:dayKey(now),uses:st.usesToday+1,
+              expiresAt:now+BOOST.durationMs,bonusEarned:0};
+  return {ok:true,econ:next};
+}
+function awardLevelCoins(econ,lvl,movesLeft,now){
+  const next=cloneEcon(econ);
+  const firstClear=!next.clearedLevels.includes(lvl);
+  const base=levelCoinReward(lvl,firstClear,movesLeft);
+  let bonus=0;
+  if(boostStatus(next,now).active){
+    bonus=Math.min(base,Math.max(0,BOOST.bonusCap-next.boost.bonusEarned));
+    next.boost.bonusEarned+=bonus;
+  }
+  if(firstClear) next.clearedLevels.push(lvl);
+  next.coins+=base+bonus;
+  return {econ:next,firstClear,base,bonus,total:base+bonus};
+}
+function buyCharacter(econ,id){
+  const c=CHARACTERS.find(x=>x.id===id);
+  if(!c||c.unlock!=='coins') return {ok:false,reason:'not-for-coins',econ};
+  if(econ.owned.includes(id)) return {ok:false,reason:'owned',econ};
+  if(econ.coins<c.price) return {ok:false,reason:'insufficient-coins',econ};
+  const next=cloneEcon(econ);
+  next.coins-=c.price; next.owned.push(id); next.selected=id;
+  return {ok:true,econ:next};
+}
+function unlockAdCharacter(econ,id){
+  const c=CHARACTERS.find(x=>x.id===id);
+  if(!c||c.unlock!=='ad') return {ok:false,reason:'not-ad-unlock',econ};
+  if(econ.owned.includes(id)) return {ok:false,reason:'owned',econ};
+  const next=cloneEcon(econ);
+  next.owned.push(id); next.selected=id;
+  return {ok:true,econ:next};
+}
+function selectCharacter(econ,id){
+  if(!econ.owned.includes(id)) return {ok:false,reason:'not-owned',econ};
+  const next=cloneEcon(econ); next.selected=id;
+  return {ok:true,econ:next};
+}
+/* Production: grant only after a server/store-verified Play Billing purchase
+   of COIN_PACK.id. In this web prototype the purchase is simulated. */
+function grantCoinPack(econ){
+  const next=cloneEcon(econ); next.coins+=COIN_PACK.coins;
+  return {ok:true,econ:next,coins:COIN_PACK.coins};
+}
+
+if(typeof module!=='undefined'&&module.exports){
+  module.exports={LEVELS,parseLevel,slide,isWin,anyMove,CHARACTERS,COIN_PACK,BOOST,
+    defaultEconomy,levelCoinReward,boostStatus,activateBoost,awardLevelCoins,
+    buyCharacter,unlockAdCharacter,selectCharacter,grantCoinPack};
+}
+
+/* ---------------- Browser UI ---------------- */
+if(typeof document!=='undefined'){
+  const $=id=>document.getElementById(id);
+  let lvl=0, state=null, movesLeft=0, score=0, history=[], busy=false;
+  let unlocked=parseInt(localStorage.getItem('glacimo-unlocked')||'0',10);
+  let lang=localStorage.getItem('glacimo-lang')||'en';
+  let econ=defaultEconomy();
+  try{const saved=JSON.parse(localStorage.getItem('glacimo-economy-v1')||'null');
+      if(saved&&Array.isArray(saved.owned)) econ={...defaultEconomy(),...saved,
+        boost:{...defaultEconomy().boost,...(saved.boost||{})}};}catch(e){}
+  const saveEcon=()=>localStorage.setItem('glacimo-economy-v1',JSON.stringify(econ));
+  const T={
+    en:{title:'Ice Merge Puzzle',sub:'Swipe to slide. Merge equal ice. Reach the target!',
+      level:'Level',target:'Target',moves:'Moves left',score:'Score',undo:'Undo',restart:'Restart',
+      win:'Level complete!',lose:'Out of moves!',next:'Next level',retry:'Try again',
+      done:'You finished all 10 levels. Glacimo champion!',stuck:'No moves left — undo or restart.',
+      coins:'Coins',characters:'Characters',free:'Free',selected:'Selected',select:'Select',
+      watchAd:'Watch ad to unlock',adUnlock:'Unlock: watch 1 ad',needCoins:n=>'Need '+n+' more coins',
+      boost:n=>'▶ Watch ad: x2 coins 15 min ('+n+'/3 today)',
+      boostActive:s=>'x2 coins active · '+s,boostDone:'x2 used up today (3/3)',
+      boostOn:'x2 coins ON for 15 minutes!',adTitle:'Rewarded ad (prototype)',
+      adWait:s=>'Your reward unlocks in '+s+'s…',adClaim:'Claim reward',cancel:'Cancel',
+      adNote:'Prototype simulation — production uses a real rewarded ad (AdMob).',
+      packName:'Starter Coin Pack',packDesc:'8,000 coins — enough for the Crystal Bear (7,500), with coins to spare.',
+      packBtn:'Buy for $8.99',packTitle:'Starter Coin Pack — $8.99',
+      packNote:'Prototype purchase: no real charge. Production uses Google Play Billing.',
+      packConfirm:'Confirm (prototype)',packGot:'+8,000 coins added!',
+      gotCoins:(n,b)=>'+'+n+' coins'+(b?' (includes +'+b+' x2 bonus)':''),
+      unlockedChar:n=>n+' unlocked!',boughtChar:n=>n+' is yours!'},
+    ar:{title:'لغز دمج الجليد',sub:'اسحب لتحريك الجليد. ادمج المتساوي واصنع الهدف!',
+      level:'المرحلة',target:'الهدف',moves:'الحركات المتبقية',score:'النقاط',undo:'تراجع',restart:'إعادة',
+      win:'أحسنت! أكملت المرحلة',lose:'انتهت الحركات!',next:'المرحلة التالية',retry:'حاول مجددًا',
+      done:'أنهيت المراحل العشر كلها. بطل جلاسيمو!',stuck:'لا حركات متاحة — تراجع أو أعد البدء.',
+      coins:'الكوينز',characters:'الشخصيات',free:'مجانًا',selected:'مختارة',select:'اختر',
+      watchAd:'شاهد إعلانًا للفتح',adUnlock:'الفتح: شاهد إعلانًا واحدًا',needCoins:n=>'تحتاج '+n+' كوينز إضافية',
+      boost:n=>'▶ شاهد إعلانًا: كوينز x2 لمدة 15 دقيقة ('+n+'/3 اليوم)',
+      boostActive:s=>'كوينز x2 شغالة · '+s,boostDone:'استخدمت x2 اليوم بالكامل (3/3)',
+      boostOn:'كوينز x2 شغالة لمدة 15 دقيقة!',adTitle:'إعلان بمكافأة (نموذج تجريبي)',
+      adWait:s=>'المكافأة تُفتح بعد '+s+' ثوانٍ…',adClaim:'استلم المكافأة',cancel:'إلغاء',
+      adNote:'محاكاة للنموذج التجريبي — النسخة الحقيقية تستخدم إعلانًا بمكافأة (AdMob).',
+      packName:'باقة الكوينز الأولى',packDesc:'8,000 كوينز — تكفي لشراء الدب البلوري (7,500) ويتبقى معك كوينز.',
+      packBtn:'اشترِ بـ 8.99$',packTitle:'باقة الكوينز الأولى — 8.99$',
+      packNote:'شراء تجريبي: لا خصم حقيقي. النسخة الحقيقية تستخدم Google Play Billing.',
+      packConfirm:'تأكيد (تجريبي)',packGot:'أُضيفت 8,000 كوينز!',
+      gotCoins:(n,b)=>'+'+n+' كوينز'+(b?' (منها +'+b+' مكافأة x2)':''),
+      unlockedChar:n=>'فُتحت شخصية '+n+'!',boughtChar:n=>'أصبحت '+n+' لك!'}
+  };
+  const fmt=n=>n.toLocaleString(lang==='ar'?'ar-EG':'en-US');
+  const selectedChar=()=>CHARACTERS.find(c=>c.id===econ.selected)||CHARACTERS[0];
+  let econMsg='';
+  function boostLabel(){
+    const t=T[lang],st=boostStatus(econ,Date.now()),b=$('boostBtn');
+    if(st.active){
+      const s=Math.ceil(st.remainingMs/1000);
+      b.textContent=t.boostActive(Math.floor(s/60)+':'+String(s%60).padStart(2,'0'));
+      b.disabled=true;
+    }else if(st.usesLeft<=0){ b.textContent=t.boostDone; b.disabled=true; }
+    else{ b.textContent=t.boost(st.usesLeft); b.disabled=false; }
+  }
+  function renderShop(){
+    const t=T[lang],grid=$('charGrid');
+    $('charTitle').textContent='🐧 '+t.characters;
+    $('econMsg').textContent=econMsg;
+    $('packName').textContent='🪙 '+t.packName+' · '+fmt(COIN_PACK.coins);
+    $('packDesc').textContent=t.packDesc;
+    $('packBtn').textContent=t.packBtn;
+    grid.innerHTML='';
+    CHARACTERS.forEach(c=>{
+      const owned=econ.owned.includes(c.id),isSel=econ.selected===c.id;
+      const card=document.createElement('div');
+      card.className='charCard'+(isSel?' selected':'');
+      card.style.borderTopColor=c.accent;
+      const price=c.unlock==='default'?t.free
+        :c.unlock==='ad'?t.adUnlock:'🪙 '+fmt(c.price);
+      card.innerHTML='<div class="face">'+c.emoji+'</div><div class="cname"></div>'+
+        '<div class="cprice">'+price+'</div>';
+      card.querySelector('.cname').textContent=c.name[lang];
+      const b=document.createElement('button');
+      if(isSel){ b.textContent='✓ '+t.selected; b.disabled=true; }
+      else if(owned){ b.textContent=t.select;
+        b.onclick=()=>{const r=selectCharacter(econ,c.id);
+          if(r.ok){econ=r.econ;saveEcon();render();}}; }
+      else if(c.unlock==='ad'){ b.textContent='▶ '+t.watchAd;
+        b.onclick=()=>showSimulatedAd(()=>{
+          const r=unlockAdCharacter(econ,c.id);
+          if(r.ok){econ=r.econ;saveEcon();econMsg=t.unlockedChar(c.name[lang]);render();}
+        }); }
+      else{ b.textContent='🪙 '+fmt(c.price);
+        b.onclick=()=>{
+          const r=buyCharacter(econ,c.id);
+          if(r.ok){econ=r.econ;saveEcon();econMsg=t.boughtChar(c.name[lang]);}
+          else econMsg=t.needCoins(fmt(c.price-econ.coins));
+          render();
+        }; }
+      card.appendChild(b); grid.appendChild(card);
+    });
+    boostLabel();
+  }
+  let modalTimer=null;
+  function closeModal(){ clearInterval(modalTimer); $('modal').style.display='none'; }
+  function showModal(msg,sub,primaryText,onPrimary,secondaryText){
+    $('modalMsg').textContent=msg; $('modalSub').textContent=sub||'';
+    const p=$('modalPrimary'),s=$('modalSecondary');
+    p.textContent=primaryText; p.disabled=false;
+    p.onclick=()=>{closeModal();onPrimary&&onPrimary();};
+    if(secondaryText){ s.style.display=''; s.textContent=secondaryText; s.onclick=closeModal; }
+    else s.style.display='none';
+    $('modal').style.display='flex';
+    return p;
+  }
+  /* Simulated rewarded ad for the web prototype. Production (Android) must
+     show a real AdMob rewarded ad and grant only on the reward callback. */
+  function showSimulatedAd(onReward){
+    const t=T[lang]; let left=3;
+    const p=showModal('▶ '+t.adTitle,t.adWait(left)+'\n'+t.adNote,t.adClaim,onReward,t.cancel);
+    p.disabled=true;
+    modalTimer=setInterval(()=>{
+      left--;
+      if(left<=0){ clearInterval(modalTimer); $('modalSub').textContent=t.adNote; p.disabled=false; }
+      else $('modalSub').textContent=t.adWait(left)+'\n'+t.adNote;
+    },1000);
+  }
+  const COLORS={1:'#bfe9ff',2:'#8fd8ff',3:'#5cc4ff',4:'#35a7f5',5:'#1f7fe0',6:'#7a5cff',7:'#b04df0',8:'#ff4da6'};
+  function beep(f){try{const ctx=beep.ctx||(beep.ctx=new (window.AudioContext||window.webkitAudioContext)());
+    const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;o.type='sine';
+    g.gain.setValueAtTime(.12,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+.18);
+    o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.2);}catch(e){}}
+  function start(i){
+    lvl=i; const L=LEVELS[i]; state=parseLevel(L);
+    movesLeft=L.moves; score=0; history=[]; $('overlay').style.display='none'; render();
+  }
+  function render(pop){
+    const L=LEVELS[lvl], t=T[lang];
+    document.documentElement.lang=lang; document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+    $('title').textContent=selectedChar().emoji+' '+t.title+': Glacimo'; $('sub').textContent=t.sub;
+    $('charLabel').textContent=selectedChar().emoji+' '+selectedChar().name[lang];
+    $('coinsLabel').textContent='🪙 '+t.coins+': '+fmt(econ.coins);
+    $('lvlLabel').textContent=t.level+' '+(lvl+1)+'/10 · '+L.name;
+    $('targetLabel').textContent=t.target+': '+Math.pow(2,L.target);
+    $('movesLabel').textContent=t.moves+': '+movesLeft;
+    $('movesLabel').style.color=movesLeft<=2?'#ff8080':'';
+    $('scoreLabel').textContent=t.score+': '+score;
+    $('undoBtn').textContent=t.undo; $('restartBtn').textContent=t.restart;
+    const board=$('board');
+    board.style.borderColor=selectedChar().accent;
+    board.style.gridTemplateColumns='repeat('+state.w+',1fr)';
+    board.innerHTML='';
+    for(let y=0;y<state.h;y++)for(let x=0;x<state.w;x++){
+      const cell=document.createElement('div');
+      cell.className='cell'+(state.walls.has(key(x,y))?' wall':'');
+      const cube=state.cubes.find(c=>c.x===x&&c.y===y);
+      if(cube){
+        const el=document.createElement('div');
+        el.className='cube'+(pop?' pop':'');
+        el.style.background='linear-gradient(145deg,#ffffffcc,'+COLORS[Math.min(cube.e,8)]+')';
+        el.textContent=Math.pow(2,cube.e);
+        el.style.fontSize=(cube.e>=7?20:cube.e>=5?24:30)+'px';
+        cell.appendChild(el);
+      }
+      board.appendChild(cell);
+    }
+    const sel=$('levels'); sel.innerHTML='';
+    LEVELS.forEach((_,i)=>{
+      const b=document.createElement('button');
+      b.textContent=i+1; b.disabled=i>unlocked;
+      b.className='lvlBtn'+(i===lvl?' active':'');
+      b.onclick=()=>start(i); sel.appendChild(b);
+    });
+    renderShop();
+  }
+  function overlay(msg,btnText,fn){
+    $('overlayMsg').textContent=msg;
+    const b=$('overlayBtn'); b.textContent=btnText; b.onclick=fn;
+    $('overlay').style.display='flex';
+  }
+  function move(dir){
+    if(busy||$('overlay').style.display==='flex')return;
+    const next=slide(state,dir);
+    if(!next.moved)return;
+    history.push({cubes:state.cubes.map(c=>({...c})),movesLeft,score});
+    state=next; movesLeft--; score+=next.gained;
+    beep(next.gained?660+next.gained:330);
+    render(next.gained>0);
+    const t=T[lang];
+    if(isWin(state,LEVELS[lvl].target)){
+      beep(880); setTimeout(()=>beep(1174),150);
+      const award=awardLevelCoins(econ,lvl,movesLeft,Date.now());
+      econ=award.econ; saveEcon(); render();
+      const coinLine='\n🪙 '+t.gotCoins(fmt(award.total),award.bonus?fmt(award.bonus):0);
+      unlocked=Math.max(unlocked,Math.min(lvl+1,LEVELS.length-1));
+      localStorage.setItem('glacimo-unlocked',String(unlocked));
+      if(lvl===LEVELS.length-1) overlay(t.done+coinLine,t.retry,()=>start(0));
+      else overlay(t.win+' ⭐'+coinLine,t.next,()=>start(lvl+1));
+    } else if(movesLeft<=0){
+      overlay(t.lose,t.retry,()=>start(lvl));
+    } else if(!anyMove(state)){
+      overlay(t.stuck,t.undo,()=>{undo();$('overlay').style.display='none';});
+    }
+  }
+  function undo(){
+    const prev=history.pop(); if(!prev)return;
+    state={...state,cubes:prev.cubes}; movesLeft=prev.movesLeft; score=prev.score; render();
+  }
+  document.addEventListener('keydown',e=>{
+    const map={ArrowLeft:0,ArrowRight:1,ArrowUp:2,ArrowDown:3,
+               a:0,d:1,w:2,s:3};
+    if(e.key in map){e.preventDefault();move(map[e.key]);}
+    if(e.key==='z'||e.key==='Z')undo();
+    if(e.key==='r'||e.key==='R')start(lvl);
+  });
+  let tx=0,ty=0;
+  const board=$('board');
+  board.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+  board.addEventListener('touchend',e=>{
+    const dx=e.changedTouches[0].clientX-tx, dy=e.changedTouches[0].clientY-ty;
+    if(Math.max(Math.abs(dx),Math.abs(dy))<24)return;
+    move(Math.abs(dx)>Math.abs(dy)?(dx>0?1:0):(dy>0?3:2));
+  },{passive:true});
+  document.querySelectorAll('[data-dir]').forEach(b=>b.onclick=()=>move(+b.dataset.dir));
+  $('undoBtn').onclick=undo;
+  $('restartBtn').onclick=()=>start(lvl);
+  $('langBtn').onclick=()=>{lang=lang==='en'?'ar':'en';localStorage.setItem('glacimo-lang',lang);render();};
+  $('boostBtn').onclick=()=>{
+    if(boostStatus(econ,Date.now()).usesLeft<=0||boostStatus(econ,Date.now()).active)return;
+    showSimulatedAd(()=>{
+      const r=activateBoost(econ,Date.now());
+      if(r.ok){econ=r.econ;saveEcon();econMsg=T[lang].boostOn;render();}
+    });
+  };
+  $('packBtn').onclick=()=>{
+    const t=T[lang];
+    showModal('🪙 '+t.packTitle,t.packDesc+'\n'+t.packNote,t.packConfirm,()=>{
+      const r=grantCoinPack(econ); econ=r.econ; saveEcon();
+      econMsg=t.packGot; render();
+    },t.cancel);
+  };
+  setInterval(boostLabel,1000);
+  start(Math.min(unlocked,LEVELS.length-1));
+}
+
+</script>
+</body>
+</html>
