@@ -5,7 +5,7 @@
    Land 2+ floors up on consecutive jumps to stack COMBOS and flip.
    Original character: a kid climber in an ice cap — no copied assets. */
 let W=800;const H=450,FLOOR_H=84,GRAV=2300;
-const BUILD='v5-fullscreen-20261218';
+const BUILD='v7-joystick-20261218';
 const THEMES=[
  {from:0,  name:'Glacier Dawn', sky:['#7fd4ff','#dff6ff'],far:'#bfe9ff',plat:'#8fd8f2',top:'#ffffff',accent:'#ff7847',dark:'#0a4a73'},
  {from:50, name:'Frozen Forest',sky:['#2e7d6b','#c9f2df'],far:'#9fd8bd',plat:'#6fc7a5',top:'#f4fff8',accent:'#ffd34d',dark:'#123f35'},
@@ -32,11 +32,11 @@ function runCoinReward(floor,comboScore){return Math.floor(floor/2)+Math.floor(c
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function makePlatform(i,rng,prevCenter){
  if(i===0)return{floor:0,x:0,y:0,w:W,type:'ground',coin:false};
- const shrink=Math.min(120,i*0.22),w=Math.max(130,300-shrink-rng()*40);
+ const early=i<=25,shrink=Math.min(120,Math.max(0,i-25)*0.28),w=early?Math.max(300,390-i*3-rng()*25):Math.max(130,300-shrink-rng()*40);
  let x=26+rng()*(W-52-w);
- if(prevCenter!=null){const c=Math.max(26+w/2,Math.min(W-26-w/2,prevCenter+(rng()*2-1)*300));x=c-w/2;}
+ if(prevCenter!=null){const c=Math.max(26+w/2,Math.min(W-26-w/2,prevCenter+(rng()*2-1)*(i<=25?150:i<=50?230:300)));x=c-w/2;}
  let type='ice';
- if(i>150&&rng()<0.16)type='crumble';else if(i>75&&rng()<0.20)type='moving';else if(i>35&&rng()<0.18)type='slick';
+ if(i>150&&rng()<0.16)type='crumble';else if(i>75&&rng()<0.20)type='moving';else if(i>45&&rng()<0.18)type='slick';
  return{floor:i,x,y:-i*FLOOR_H,w,type,coin:rng()<0.22,coinTaken:false,phase:rng()*6.28,baseX:x,gone:0};
 }
 function createGame(seed){
@@ -55,12 +55,13 @@ function step(s,input,dt){
  if(s.over)return s;dt=Math.min(dt,1/30);s.time+=dt;const p=s.player;
  if(input.jumpPressed){p.buffer=0.13;if(!s.started)s.started=true;}
  else p.buffer=Math.max(0,p.buffer-dt);
- const dir=(input.right?1:0)-(input.left?1:0);
+ const axis=Math.max(-1,Math.min(1,typeof input.axis==='number'?input.axis:((input.right?1:0)-(input.left?1:0))));
+ const dir=Math.abs(axis)<0.08?0:Math.sign(axis),mag=Math.abs(axis);
  /* TOUCH FEEL (owner-tuned): a tiny tap = a tiny step. Speed only
     builds the LONGER you hold: acceleration starts feather-light and
     ramps up over ~0.6s of holding. Release = near-instant soft stop.
     Turning brakes firmly. This is hold-time based, not instant. */
- const maxRun=p.grounded?445:460;
+ const maxRun=(p.grounded?445:460)*(0.10+0.90*mag);
  if(dir){
    if(p.holdDir!==dir){p.hold=0;p.holdDir=dir;}
    p.hold+=dt;p.face=dir;
@@ -68,9 +69,9 @@ function step(s,input,dt){
    if(turning){p.vx+=dir*3200*dt;if(p.vx*dir>0)p.vx=dir*Math.min(Math.abs(p.vx),40);}
    else{
      const ramp=Math.min(1,p.hold/0.45);
-     const accel=(p.grounded?200:520)+(p.grounded?4600:1700)*ramp*ramp;
+     const accel=((p.grounded?260:620)+(p.grounded?5200:2100)*ramp*ramp)*(0.12+1.05*mag*mag);
      p.vx+=dir*accel*dt;
-     if(Math.abs(p.vx)>maxRun)p.vx=dir*maxRun;
+     if(Math.abs(p.vx)>maxRun)p.vx+=(dir*maxRun-p.vx)*Math.min(1,dt*10);
    }
  }else{
    p.hold=0;p.holdDir=0;
@@ -141,7 +142,7 @@ function step(s,input,dt){
  /* camera: follow up + relentless auto-scroll that speeds up */
  const cap=-(s.maxFloor+7)*FLOOR_H;
  const target=Math.max(p.y-292,cap);if(target<s.camY)s.camY+=(target-s.camY)*Math.min(1,dt*7);
- if(s.started&&s.time>4){const sp=Math.min(160,11+s.maxFloor*0.45);s.camY-=sp*dt;}
+ if(s.started&&s.time>15){const sp=Math.min(160,4+Math.max(0,s.maxFloor-12)*0.45);s.camY-=sp*dt;}
  if(p.y-60>s.camY+H){s.over=true;s.events.push({type:'over',floor:s.maxFloor});}
  return s;
 }
@@ -161,7 +162,7 @@ let eco;try{eco=Object.assign(defaultEconomy(),JSON.parse(localStorage.getItem('
 if(!eco.unlocked.includes('glacimo'))eco.unlocked.push('glacimo');
 const saveEco=()=>localStorage.setItem('glacimo-economy-v1',JSON.stringify(eco));
 let lang='en',sound=true,state=createGame((Math.random()*1e9)|0),running=false,last=performance.now();
-const input={left:false,right:false,jumpHeld:false,jumpPressed:false};
+const input={left:false,right:false,axis:0,jumpHeld:false,jumpPressed:false};
 let particles=[],popups=[],shake=0;
 const char=()=>CHARACTERS.find(c=>c.id===eco.selected)||CHARACTERS[0];
 /* --- synthesized sounds: jump pitch climbs with the combo --- */
@@ -365,6 +366,11 @@ function drawPlayer(th,cam){
  if(state.combo>=3||p.vy<-800){ctx.fillStyle='#7a3a1a';ctx.beginPath();ctx.ellipse(8,-46,3,3.8,0,0,6.29);ctx.fill();}
  else{ctx.beginPath();ctx.arc(7,-47.5,4.5,0.15,1.5);ctx.stroke();}
  ctx.fillStyle='rgba(255,140,140,0.55)';ctx.beginPath();ctx.arc(11.5,-48,3.4,0,6.29);ctx.fill();
+ ctx.fillStyle=c.skin;ctx.beginPath();ctx.arc(-10,-52,4.2,0,6.29);ctx.fill();
+ ctx.strokeStyle='rgba(140,80,40,0.55)';ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(-10,-52,2.1,-1,1.4);ctx.stroke();
+ ctx.strokeStyle='rgba(160,90,50,0.8)';ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(14.5,-51);ctx.quadraticCurveTo(16.5,-49.5,14.8,-48);ctx.stroke();
+ ctx.strokeStyle='#4a2c14';ctx.lineWidth=3.4;ctx.beginPath();ctx.moveTo(6,-66);ctx.quadraticCurveTo(11,-63,12.5,-59);ctx.stroke();
+ ctx.fillStyle='rgba(255,255,255,0.92)';rr(-13,-45,28,6,3);ctx.fill();
  /* THE ICE CAP — crystal cap, snow band, brim, bouncing pom-pom */
  const pomBounce=Math.sin(t*(run?11:4.5))*(run?2.2:1.1)+(air?p.vy*0.004:0);
  ctx.fillStyle=c.cap;ctx.beginPath();ctx.arc(1,-56,14,Math.PI,0);ctx.closePath();ctx.fill();
@@ -403,13 +409,13 @@ function frame(now){
 function pressJump(){if(!running){start();}input.jumpPressed=true;input.jumpHeld=true;}
 addEventListener('keydown',e=>{
  if(e.repeat)return;
- if(e.code==='ArrowLeft'||e.code==='KeyA'){input.left=true;e.preventDefault();}
- if(e.code==='ArrowRight'||e.code==='KeyD'){input.right=true;e.preventDefault();}
+ if(e.code==='ArrowLeft'||e.code==='KeyA'){input.left=true;input.axis=-1;e.preventDefault();}
+ if(e.code==='ArrowRight'||e.code==='KeyD'){input.right=true;input.axis=1;e.preventDefault();}
  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW'){pressJump();e.preventDefault();}
 });
 addEventListener('keyup',e=>{
- if(e.code==='ArrowLeft'||e.code==='KeyA')input.left=false;
- if(e.code==='ArrowRight'||e.code==='KeyD')input.right=false;
+ if(e.code==='ArrowLeft'||e.code==='KeyA'){input.left=false;if(input.axis<0)input.axis=input.right?1:0;}
+ if(e.code==='ArrowRight'||e.code==='KeyD'){input.right=false;if(input.axis>0)input.axis=input.left?-1:0;}
  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')input.jumpHeld=false;
 });
 function bindBtn(id,on,off){const b=$(id);let pid=null;
@@ -419,8 +425,19 @@ function bindBtn(id,on,off){const b=$(id);let pid=null;
   b.classList.remove('on');off();};
  b.addEventListener('pointerup',endE);b.addEventListener('pointercancel',endE);
  b.addEventListener('contextmenu',e=>e.preventDefault());}
-bindBtn('btnLeft',()=>input.left=true,()=>input.left=false);
-bindBtn('btnRight',()=>input.right=true,()=>input.right=false);
+/* Analog thumbstick: touch and drag — deflection = speed, like a pad. */
+(function(){const base=$('stick'),nub=$('nub');let pid=null,cx=0;
+ function setAxis(dx){const max=46,cl=Math.max(-max,Math.min(max,dx));
+  nub.style.transform='translate(calc(-50% + '+cl+'px),-50%)';
+  const n=cl/max;input.axis=Math.sign(n)*Math.pow(Math.abs(n),1.35);}
+ base.addEventListener('pointerdown',e=>{e.preventDefault();pid=e.pointerId;
+  try{base.setPointerCapture(pid);}catch(_){}
+  const r=base.getBoundingClientRect();cx=r.left+r.width/2;setAxis(e.clientX-cx);});
+ base.addEventListener('pointermove',e=>{if(e.pointerId===pid)setAxis(e.clientX-cx);});
+ const end=e=>{if(e.pointerId!==pid)return;pid=null;input.axis=0;
+  nub.style.transform='translate(-50%,-50%)';};
+ base.addEventListener('pointerup',end);base.addEventListener('pointercancel',end);
+ base.addEventListener('contextmenu',e=>e.preventDefault());})();
 bindBtn('btnJump',pressJump,()=>input.jumpHeld=false);
 cv.addEventListener('pointerdown',e=>{if(running)pressJump();});
 cv.addEventListener('pointerup',()=>input.jumpHeld=false);

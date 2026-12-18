@@ -17,7 +17,7 @@ kbd{background:#eaf7ff;color:#06405f;border-radius:6px;padding:2px 8px;font-weig
 button{font:inherit;font-weight:800;border:0;border-radius:13px;padding:12px 22px;cursor:pointer;background:#ffd34d;color:#4a3200;box-shadow:0 4px 0 #c79a1e}
 button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden{display:none!important}
 #touch{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));z-index:6;display:flex;justify-content:space-between;pointer-events:none}
-#touch .grp{display:flex;gap:12px;pointer-events:auto}
+#touch .grp{display:flex;gap:12px;pointer-events:auto}#stick{position:relative;width:clamp(118px,30dvh,150px);height:clamp(74px,19dvh,96px);border-radius:999px;background:#ffffff1f;border:2px solid #ffffff55;pointer-events:auto;touch-action:none;user-select:none;-webkit-user-select:none;backdrop-filter:blur(3px)}#nub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:#ffd34d;color:#4a3200;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;box-shadow:0 5px 0 #0007;pointer-events:none}
 #touch button{width:clamp(58px,17dvh,82px);height:clamp(58px,17dvh,82px);border-radius:50%;font-size:28px;opacity:.9;background:#ffffff26;color:#fff;box-shadow:0 4px 0 #0007;touch-action:none;user-select:none;-webkit-user-select:none}#touch button.on{background:#ffd34d;color:#4a3200}
 #bar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom));z-index:9;display:flex;gap:6px;justify-content:center}
 #bar button{padding:7px 12px;font-size:12px;border-radius:999px;opacity:.92}
@@ -42,10 +42,10 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 <div id="themeTag">Glacier Dawn</div>
 <div class="overlay" id="startOverlay"><h2>Climb the ice tower!</h2>
 <p><b>💪 Skill only — no money can buy your rank!</b></p><p>The faster you run, the higher you jump. Land 2+ floors up, again and again, to stack combos and flip.</p>
-<div><kbd>◀</kbd> <kbd>▶</kbd> run &nbsp; <kbd>SPACE</kbd> jump</div>
+<div>Drag the joystick to run &nbsp; <kbd>SPACE</kbd> jump</div>
 <button id="startBtn">▶ Start climbing</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button><button class="ghost" data-rank>🏆 Ranking</button></div>
 <div class="overlay hidden" id="overOverlay"><h2>You fell!</h2><p id="overStats"></p>
-<button id="againBtn">↻ Climb again</button><button class="ghost" data-rank>🏆 Ranking</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div class="grp"><button id="btnLeft">◀</button><button id="btnRight">▶</button></div><div class="grp"><button id="btnJump">⬆</button></div></div><div id="ver">v6 · RANKING · tap = tiny step, hold = run</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
+<button id="againBtn">↻ Climb again</button><button class="ghost" data-rank>🏆 Ranking</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div id="stick" aria-label="Move joystick"><div id="nub">◀ ▶</div></div><div class="grp"><button id="btnJump">⬆</button></div></div><div id="ver">v7 · JOYSTICK · drag gently = walk, push far = sprint</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
 
 <div id="bar"><button class="ghost" id="soundBtn">🔊 Sound on</button><button class="ghost" id="langBtn">العربية</button><button class="ghost" data-shop>🛒 Shop</button><button class="ghost" data-rank>🏆 Rank</button></div>
 <div id="shop" class="hidden"><div id="shopCard"><h2>🧢 Characters &amp; coins</h2><p id="wallet"></p><div id="chars"></div>
@@ -60,4 +60,4 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 <div id="rankList"><p class="note">Loading…</p></div>
 <p class="note">Ranked by best floor, then score. Your best run is saved automatically when you fall.</p>
 <button id="closeRank">Close</button></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ranking.js?v=v6-ranking-20261218"></script><script src="game.js?v=v5-fullscreen-20261218"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ranking.js?v=v6-ranking-20261218"></script><script src="game.js?v=v7-joystick-20261218"></script></body></html>
