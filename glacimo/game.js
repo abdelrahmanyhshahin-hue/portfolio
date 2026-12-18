@@ -5,7 +5,7 @@
    Land 2+ floors up on consecutive jumps to stack COMBOS and flip.
    Original character: a kid climber in an ice cap — no copied assets. */
 let W=800;const H=450,FLOOR_H=84,GRAV=2300;
-const BUILD='v8-floating-controls-20261218';
+const BUILD='v9-swapped-controls-20261218';
 const THEMES=[
  {from:0,  name:'Glacier Dawn', sky:['#7fd4ff','#dff6ff'],far:'#bfe9ff',plat:'#8fd8f2',top:'#ffffff',accent:'#ff7847',dark:'#0a4a73'},
  {from:50, name:'Frozen Forest',sky:['#2e7d6b','#c9f2df'],far:'#9fd8bd',plat:'#6fc7a5',top:'#f4fff8',accent:'#ffd34d',dark:'#123f35'},
@@ -467,8 +467,8 @@ addEventListener('keyup',e=>{
  if(e.code==='Space'||e.code==='ArrowUp'||e.code==='KeyW')input.jumpHeld=false;
 });
 /* Floating controls (owner layout):
-   LEFT-bottom anywhere = jump. RIGHT-bottom anywhere = joystick appears
-   exactly under the thumb. Independent pointer IDs = true multi-touch. */
+   LEFT-bottom anywhere = joystick appears exactly under the thumb.
+   RIGHT-bottom anywhere = jump. Independent pointer IDs = true multi-touch. */
 let jumpPointer=null,stickPointer=null,stickOrigin={x:0,y:0};
 function resetTouch(){jumpPointer=null;stickPointer=null;input.axis=0;input.jumpHeld=false;
  const st=$('stick'),jp=$('jumpPad');if(st)st.classList.remove('show');if(jp)jp.classList.remove('on');
@@ -479,32 +479,32 @@ function setStick(clientX){
  const n=dx/max;input.axis=Math.sign(n)*Math.pow(Math.abs(n),1.22);
 }
 (function(){
- const left=$('jumpZone'),right=$('stickZone'),stick=$('stick'),jumpPad=$('jumpPad');
- left.addEventListener('pointerdown',e=>{
+ const jumpZone=$('jumpZone'),stickZone=$('stickZone'),stick=$('stick'),jumpPad=$('jumpPad');
+ jumpZone.addEventListener('pointerdown',e=>{
    if(!running||jumpPointer!==null)return;e.preventDefault();jumpPointer=e.pointerId;
-   try{left.setPointerCapture(jumpPointer);}catch(_){}
+   try{jumpZone.setPointerCapture(jumpPointer);}catch(_){}
    jumpPad.classList.add('on');
-   jumpPad.style.left=Math.max(12,Math.min(innerWidth*0.44-88,e.clientX-44))+'px';
+   jumpPad.style.right='auto';jumpPad.style.left=Math.max(innerWidth*0.54+12,Math.min(innerWidth-100,e.clientX-44))+'px';
    jumpPad.style.top=Math.max(innerHeight*0.48,Math.min(innerHeight-100,e.clientY-44))+'px';
    pressJump();
  });
  const endJump=e=>{if(e.pointerId!==jumpPointer)return;jumpPointer=null;
    jumpPad.classList.remove('on');input.jumpHeld=false;};
- left.addEventListener('pointerup',endJump);left.addEventListener('pointercancel',endJump);
- right.addEventListener('pointerdown',e=>{
+ jumpZone.addEventListener('pointerup',endJump);jumpZone.addEventListener('pointercancel',endJump);
+ stickZone.addEventListener('pointerdown',e=>{
    if(!running||stickPointer!==null)return;e.preventDefault();stickPointer=e.pointerId;
-   try{right.setPointerCapture(stickPointer);}catch(_){}
+   try{stickZone.setPointerCapture(stickPointer);}catch(_){}
    const r=$('wrap').getBoundingClientRect();
    stickOrigin={x:e.clientX,y:e.clientY};
-   stick.style.left=Math.max(r.width*0.53,Math.min(r.width-92,e.clientX-r.left-76))+'px';
+   stick.style.left=Math.max(12,Math.min(r.width*0.54-76,e.clientX-r.left-76))+'px';
    stick.style.top=Math.max(r.height*0.46,Math.min(r.height-92,e.clientY-r.top-48))+'px';
    stick.classList.add('show');setStick(e.clientX);
  });
- right.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)setStick(e.clientX);});
+ stickZone.addEventListener('pointermove',e=>{if(e.pointerId===stickPointer)setStick(e.clientX);});
  const endStick=e=>{if(e.pointerId!==stickPointer)return;stickPointer=null;input.axis=0;
    stick.classList.remove('show');$('nub').style.transform='translate(-50%,-50%)';};
- right.addEventListener('pointerup',endStick);right.addEventListener('pointercancel',endStick);
- for(const z of[left,right])z.addEventListener('contextmenu',e=>e.preventDefault());
+ stickZone.addEventListener('pointerup',endStick);stickZone.addEventListener('pointercancel',endStick);
+ for(const z of[stickZone,jumpZone])z.addEventListener('contextmenu',e=>e.preventDefault());
 })();
 $('startBtn').onclick=start;$('againBtn').onclick=start;
 $('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 Sound on':'🔇 Sound off';};
