@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Tower Jump Offline: Glacimo — Ice Climb Game</title>
+<title>Offline Jump Game: Glacimo — Ice Tower Climb</title>
 <meta name="description" content="Glacimo is a free offline ice tower jump game. Run, build momentum, leap floor after floor, stack combos, flip through aurora themes and climb as high as you can.">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{height:100%}body{margin:0;font-family:system-ui,sans-serif;background:#04182b;color:#eaf7ff;display:flex;align-items:center;justify-content:center;padding:0;height:100dvh;overflow:hidden;overscroll-behavior:none}
@@ -23,7 +23,7 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 #bar button{padding:7px 12px;font-size:12px;border-radius:999px;opacity:.92}
 #shop{position:fixed;inset:0;z-index:20;background:#02182bd9;display:flex;align-items:center;justify-content:center;padding:14px}
 #shopCard{background:#07304e;border:2px solid #9fdcff66;border-radius:20px;max-width:440px;width:100%;max-height:92vh;overflow:auto;padding:18px}
-.char{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:14px;padding:10px;margin:8px 0}.char .face{font-size:32px}.char b{display:block}.char small{opacity:.85}
+.char{display:flex;align-items:center;gap:12px;background:#ffffff14;border-radius:14px;padding:10px;margin:8px 0}.char .face{font-size:34px;width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(145deg,#bdf1ff,#1463a8);box-shadow:inset 0 2px 0 #fff9,0 4px 10px #0006;flex:none}.char b{display:block}.char small{opacity:.85}
 .char button{margin-left:auto;padding:9px 13px;font-size:13px;white-space:nowrap}.char.sel{outline:2px solid #ffd34d}.note{font-size:12px;opacity:.8}
 #ver{position:absolute;top:74px;left:50%;transform:translateX(-50%);z-index:4;font-size:11px;font-weight:800;background:#02182bcc;border-radius:999px;padding:3px 10px;pointer-events:none;white-space:nowrap}
 #rotate{display:none;position:absolute;top:104px;left:50%;transform:translateX(-50%);z-index:7;background:#ffd34d;color:#4a3200;font-weight:900;border-radius:999px;padding:8px 16px;white-space:nowrap;font-size:13px}
@@ -45,7 +45,7 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 <div>Touch left-bottom anywhere for joystick · right-bottom anywhere to jump &nbsp; <kbd>SPACE</kbd> jump</div>
 <button id="startBtn">▶ Start climbing</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button><button class="ghost" data-rank>🏆 Ranking</button></div>
 <div class="overlay hidden" id="overOverlay"><h2>You fell!</h2><p id="overStats"></p>
-<button id="againBtn">↻ Climb again</button><button class="ghost" data-rank>🏆 Ranking</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div class="zone" id="stickZone" aria-label="Joystick anywhere left bottom"><div id="stick"><div id="nub">◀ ▶</div></div><div class="hint" id="stickHint">◀ ▶ MOVE · left</div></div><div class="zone" id="jumpZone" aria-label="Jump anywhere right bottom"><div id="jumpPad">⬆</div><div class="hint" id="jumpHint">⬆ JUMP · right</div></div></div><div id="ver">v9 · FLOATING · joystick left anywhere · jump right anywhere</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
+<button id="againBtn">↻ Climb again</button><button class="ghost" data-rank>🏆 Ranking</button><button class="ghost" data-shop>🧢 Characters &amp; coins</button></div><div id="touch"><div class="zone" id="stickZone" aria-label="Joystick anywhere left bottom"><div id="stick"><div id="nub">◀ ▶</div></div><div class="hint" id="stickHint">◀ ▶ MOVE · left</div></div><div class="zone" id="jumpZone" aria-label="Jump anywhere right bottom"><div id="jumpPad">⬆</div><div class="hint" id="jumpHint">⬆ JUMP · right</div></div></div><div id="ver">v10 · STRONG ART · joystick left · jump right</div><div id="rotate">🔄 اقلب الموبايل بالعرض — Rotate for landscape</div></div>
 
 <div id="bar"><button class="ghost" id="soundBtn">🔊 Sound on</button><button class="ghost" id="langBtn">العربية</button><button class="ghost" data-shop>🛒 Shop</button><button class="ghost" data-rank>🏆 Rank</button></div>
 <div id="shop" class="hidden"><div id="shopCard"><h2>🧢 Characters &amp; coins</h2><p id="wallet"></p><div id="chars"></div>
@@ -60,4 +60,4 @@ button.ghost{background:#eaf7ff;color:#06405f;box-shadow:0 4px 0 #9fc6da}.hidden
 <div id="rankList"><p class="note">Loading…</p></div>
 <p class="note">Ranked by best floor, then score. Your best run is saved automatically when you fall.</p>
 <button id="closeRank">Close</button></div></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ranking.js?v=v6-ranking-20261218"></script><script src="game.js?v=v9-swapped-controls-20261218"></script></body></html>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="ranking.js?v=v6-ranking-20261218"></script><script src="game.js?v=v10-strong-art-20261218"></script></body></html>
