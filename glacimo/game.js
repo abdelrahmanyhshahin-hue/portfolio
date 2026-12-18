@@ -4,7 +4,8 @@
    Momentum is king: the faster you run, the higher you leap.
    Land 2+ floors up on consecutive jumps to stack COMBOS and flip.
    Original character: a kid climber in an ice cap — no copied assets. */
-const W=420,H=720,FLOOR_H=92,GRAV=2300;
+const W=800,H=450,FLOOR_H=84,GRAV=2300;
+const BUILD='v4-landscape-20261218';
 const THEMES=[
  {from:0,  name:'Glacier Dawn', sky:['#7fd4ff','#dff6ff'],far:'#bfe9ff',plat:'#8fd8f2',top:'#ffffff',accent:'#ff7847',dark:'#0a4a73'},
  {from:50, name:'Frozen Forest',sky:['#2e7d6b','#c9f2df'],far:'#9fd8bd',plat:'#6fc7a5',top:'#f4fff8',accent:'#ffd34d',dark:'#123f35'},
@@ -26,14 +27,14 @@ const CHARACTERS=[
 const COIN_PACK={price:8.99,coins:8000,id:'glacimo_coins_8000'};
 const BOOST={minutes:15,perDay:3,bonusCap:250};
 function defaultEconomy(){return{coins:0,unlocked:['glacimo'],selected:'glacimo',boostDay:'',boostUses:0,boostUntil:0,boostBonus:0,best:0};}
-function jumpVelocity(speed){return 830+Math.min(520,Math.abs(speed)*1.05);}
+function jumpVelocity(speed){return 780+Math.min(430,Math.abs(speed)*0.92);}
 function runCoinReward(floor,comboScore){return Math.floor(floor/2)+Math.floor(comboScore/50);}
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function makePlatform(i,rng,prevCenter){
  if(i===0)return{floor:0,x:0,y:0,w:W,type:'ground',coin:false};
- const shrink=Math.min(86,i*0.16),w=Math.max(94,212-shrink-rng()*30);
+ const shrink=Math.min(120,i*0.22),w=Math.max(130,300-shrink-rng()*40);
  let x=26+rng()*(W-52-w);
- if(prevCenter!=null){const c=Math.max(26+w/2,Math.min(W-26-w/2,prevCenter+(rng()*2-1)*185));x=c-w/2;}
+ if(prevCenter!=null){const c=Math.max(26+w/2,Math.min(W-26-w/2,prevCenter+(rng()*2-1)*300));x=c-w/2;}
  let type='ice';
  if(i>150&&rng()<0.16)type='crumble';else if(i>75&&rng()<0.20)type='moving';else if(i>35&&rng()<0.18)type='slick';
  return{floor:i,x,y:-i*FLOOR_H,w,type,coin:rng()<0.22,coinTaken:false,phase:rng()*6.28,baseX:x,gone:0};
@@ -42,8 +43,8 @@ function createGame(seed){
  const rng=mulberry32(seed||12345),platforms=[];
  for(let i=0;i<40;i++){const prev=platforms[platforms.length-1];platforms.push(makePlatform(i,rng,prev?prev.x+prev.w/2:null));}
  return{rng,platforms,nextFloor:40,time:0,started:false,over:false,
-  player:{x:W/2,y:0,vx:0,vy:0,face:1,grounded:true,ground:platforms[0],coyote:0,buffer:0,rot:0,flip:0,squash:0,runPhase:0},
-  camY:-620,floor:0,maxFloor:0,combo:0,bestCombo:0,comboScore:0,score:0,runCoins:0,
+  player:{x:W/2,y:0,vx:0,vy:0,face:1,grounded:true,ground:platforms[0],coyote:0,buffer:0,rot:0,flip:0,squash:0,squashV:0,runPhase:0,hold:0,holdDir:0,visLean:0,visSquash:0},
+  camY:-360,floor:0,maxFloor:0,combo:0,bestCombo:0,comboScore:0,score:0,runCoins:0,
   jumpStartFloor:0,wasJump:false,events:[],lastTheme:'Glacier Dawn'};
 }
 function ensurePlatforms(s){
@@ -55,24 +56,30 @@ function step(s,input,dt){
  if(input.jumpPressed){p.buffer=0.13;if(!s.started)s.started=true;}
  else p.buffer=Math.max(0,p.buffer-dt);
  const dir=(input.right?1:0)-(input.left?1:0);
- /* Smooth, precise control: ease velocity toward a target instead of
-    slamming acceleration. A short tap moves only a few pixels; holding
-    builds run speed gradually; releasing stops quickly (ice keeps a
-    little glide). Turning brakes hard so direction changes feel crisp. */
- const maxRun=p.grounded?385:400;
+ /* TOUCH FEEL (owner-tuned): a tiny tap = a tiny step. Speed only
+    builds the LONGER you hold: acceleration starts feather-light and
+    ramps up over ~0.6s of holding. Release = near-instant soft stop.
+    Turning brakes firmly. This is hold-time based, not instant. */
+ const maxRun=p.grounded?445:460;
  if(dir){
-   p.face=dir;
-   const target=dir*maxRun;
+   if(p.holdDir!==dir){p.hold=0;p.holdDir=dir;}
+   p.hold+=dt;p.face=dir;
    const turning=p.vx*dir<0;
-   const rate=p.grounded?(turning?14:5.2):(turning?6.5:2.6);
-   p.vx+=(target-p.vx)*(1-Math.exp(-rate*dt));
- }else if(p.grounded){
-   const f=(p.ground&&p.ground.type==='slick')?2.2:11;
-   p.vx*=Math.exp(-f*dt);if(Math.abs(p.vx)<6)p.vx=0;
+   if(turning){p.vx+=dir*3200*dt;if(p.vx*dir>0)p.vx=dir*Math.min(Math.abs(p.vx),40);}
+   else{
+     const ramp=Math.min(1,p.hold/0.45);
+     const accel=(p.grounded?200:520)+(p.grounded?4600:1700)*ramp*ramp;
+     p.vx+=dir*accel*dt;
+     if(Math.abs(p.vx)>maxRun)p.vx=dir*maxRun;
+   }
  }else{
-   p.vx*=Math.exp(-0.35*dt); /* gentle air drag, momentum mostly kept */
+   p.hold=0;p.holdDir=0;
+   if(p.grounded){
+     const f=(p.ground&&p.ground.type==='slick')?3.2:17;
+     p.vx*=Math.exp(-f*dt);if(Math.abs(p.vx)<5)p.vx=0;
+   }else p.vx*=Math.exp(-0.30*dt);
  }
- p.vx=Math.max(-420,Math.min(420,p.vx));
+ p.vx=Math.max(-470,Math.min(470,p.vx));
  if(p.grounded)p.coyote=0.10;else p.coyote=Math.max(0,p.coyote-dt);
  if(p.buffer>0&&(p.grounded||p.coyote>0)){
    const sp=Math.abs(p.vx);p.vy=-jumpVelocity(sp);p.grounded=false;p.ground=null;p.coyote=0;p.buffer=0;
@@ -90,7 +97,10 @@ function step(s,input,dt){
  p.x+=p.vx*dt;p.y+=p.vy*dt;
  if(p.x<30){p.x=30;if(p.vx<0){p.vx=-p.vx*0.35;p.face=1;s.events.push({type:'wall',x:p.x,y:p.y});}}
  if(p.x>W-30){p.x=W-30;if(p.vx>0){p.vx=-p.vx*0.35;p.face=-1;s.events.push({type:'wall',x:p.x,y:p.y});}}
- p.runPhase+=Math.abs(p.vx)*dt*0.045;p.squash*=Math.exp(-10*dt);
+ p.runPhase+=Math.abs(p.vx)*dt*0.045;
+ p.squashV+=(-p.squash*190-p.squashV*13)*dt;p.squash+=p.squashV*dt;
+ p.visLean+=((Math.max(-0.30,Math.min(0.30,p.vx*0.00055)))-p.visLean)*Math.min(1,dt*9);
+ p.visSquash+=(p.squash-p.visSquash)*Math.min(1,dt*14);
  /* landing */
  let landed=null;
  if(p.vy>=0){
@@ -130,12 +140,12 @@ function step(s,input,dt){
  ensurePlatforms(s);
  /* camera: follow up + relentless auto-scroll that speeds up */
  const cap=-(s.maxFloor+7)*FLOOR_H;
- const target=Math.max(p.y-455,cap);if(target<s.camY)s.camY+=(target-s.camY)*Math.min(1,dt*7);
+ const target=Math.max(p.y-292,cap);if(target<s.camY)s.camY+=(target-s.camY)*Math.min(1,dt*7);
  if(s.started&&s.time>4){const sp=Math.min(160,11+s.maxFloor*0.45);s.camY-=sp*dt;}
  if(p.y-60>s.camY+H){s.over=true;s.events.push({type:'over',floor:s.maxFloor});}
  return s;
 }
-if(typeof module!=='undefined')module.exports={W,H,FLOOR_H,THEMES,themeFor,CHARACTERS,COIN_PACK,BOOST,defaultEconomy,jumpVelocity,runCoinReward,makePlatform,createGame,step,mulberry32};
+if(typeof module!=='undefined')module.exports={BUILD,W,H,FLOOR_H,THEMES,themeFor,CHARACTERS,COIN_PACK,BOOST,defaultEconomy,jumpVelocity,runCoinReward,makePlatform,createGame,step,mulberry32};
 
 /* ---------- Browser UI ---------- */
 if(typeof document!=='undefined'){
@@ -184,6 +194,8 @@ function handleEvents(){
  state.events.length=0;
 }
 function start(){state=createGame((Math.random()*1e9)|0);particles=[];popups=[];running=true;
+ try{const el=document.documentElement;if(el.requestFullscreen&&!document.fullscreenElement)el.requestFullscreen().catch(()=>{});
+ if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});}catch(e){}
  $('startOverlay').classList.add('hidden');$('overOverlay').classList.add('hidden');ac();}
 function gameOver(){running=false;
  const reward=runCoinReward(state.maxFloor,state.comboScore)+state.runCoins;
@@ -293,7 +305,7 @@ function drawPlayer(th,cam){
  const air=!p.grounded,run=p.grounded&&Math.abs(p.vx)>25,idle=p.grounded&&!run;
  const breath=idle?Math.sin(t*2.6)*0.018:0;
  const bob=idle?Math.sin(t*2.6)*1.1:run?Math.abs(Math.sin(p.runPhase))*2.2:0;
- const lean=Math.max(-0.30,Math.min(0.30,p.vx*0.00055))+(air?Math.max(-0.18,Math.min(0.18,p.vy*0.00012)):0);
+ const lean=(p.visLean||0)+(air?Math.max(-0.18,Math.min(0.18,p.vy*0.00012)):0);
  const stretch=air?Math.max(-0.10,Math.min(0.16,-p.vy*0.00011)):0;
  ctx.save();ctx.translate(p.x,y-bob);
  /* soft shadow that shrinks as he rises above his platform */
@@ -302,7 +314,7 @@ function drawPlayer(th,cam){
  ctx.fillStyle=`rgba(0,0,0,${(0.24*shScale).toFixed(3)})`;
  ctx.beginPath();ctx.ellipse(0,3+bob,17*shScale,5*shScale,0,0,6.29);ctx.fill();
  ctx.rotate(p.rot+lean*p.face);
- ctx.scale(p.face*(1+p.squash*0.5-breath),1-p.squash*0.55+breath+stretch);
+ const sq=p.visSquash||0;ctx.scale(p.face*(1+sq*0.45-breath),1-sq*0.5+breath+stretch);
  const legSwing=run?Math.sin(p.runPhase)*12:air?8:Math.sin(t*2.6)*1.2;
  const knee=run?Math.max(0,Math.cos(p.runPhase))*7:air?5:0;
  const armSwing=run?Math.sin(p.runPhase+3.14)*10:air?-15+Math.sin(t*10)*2.5:Math.sin(t*2.6+1)*2;
@@ -322,7 +334,8 @@ function drawPlayer(th,cam){
  ctx.beginPath();ctx.ellipse(-1+legSwing,-2,7.5,4,0,0,6.29);ctx.fill();
  ctx.beginPath();ctx.ellipse(6-legSwing,-2,7.5,4,0,0,6.29);ctx.fill();
  /* suit body with belt + zipper */
- ctx.fillStyle=c.suit;rr(-13,-42,27,29,10);ctx.fill();
+ const suitG=ctx.createLinearGradient(0,-44,0,-12);suitG.addColorStop(0,c.suit);suitG.addColorStop(1,'#0d3f6e');
+ ctx.fillStyle=suitG;rr(-14,-43,29,31,13);ctx.fill();
  ctx.fillStyle='rgba(255,255,255,0.25)';rr(-13,-42,27,9,10);ctx.fill();
  ctx.fillStyle='#ffffff';ctx.fillRect(-1,-42,4,29);
  ctx.fillStyle='#22304d';ctx.fillRect(-13,-19,27,4.5);
@@ -335,7 +348,7 @@ function drawPlayer(th,cam){
  ctx.beginPath();ctx.arc(-15+armSwing,-20,5.5,0,6.29);ctx.fill();
  ctx.beginPath();ctx.arc(17-armSwing,-20,5.5,0,6.29);ctx.fill();
  /* head: blink, look direction, lively mouth */
- ctx.fillStyle=c.skin;ctx.beginPath();ctx.arc(2,-52,13,0,6.29);ctx.fill();
+ ctx.fillStyle=c.skin;ctx.beginPath();ctx.arc(2,-53,14.5,0,6.29);ctx.fill();
  const blink=(t%3.4)>3.26;
  ctx.strokeStyle='#22304d';ctx.lineWidth=2.2;
  if(blink){ctx.beginPath();ctx.moveTo(5.5,-53);ctx.lineTo(10.5,-53);ctx.stroke();}
